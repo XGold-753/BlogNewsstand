@@ -21,9 +21,12 @@
 @property NSString *title;
 @property NSString *authorName;
 
+@property NSString *categoryName;
+
 @property int type;
 @property bool type2;
 @property int postID;
 @property int authorID;
+@property int categoryID;
 @property int tCH;
 @end

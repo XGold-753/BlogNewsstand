@@ -106,7 +106,7 @@
             </objects>
             <point key="canvasLocation" x="-1542" y="1372"/>
         </scene>
-        <!--Featured Controller - Home-->
+        <!--Featured Controller - Featured-->
         <scene sceneID="3su-Yc-SnX">
             <objects>
                 <tableViewController id="gL3-3n-OD0" customClass="XMLFeaturedController" sceneMemberID="viewController">
@@ -234,16 +234,22 @@
                                             <color key="shadowColor" white="0.99911794350000005" alpha="1" colorSpace="calibratedWhite"/>
                                             <size key="shadowOffset" width="0.0" height="1"/>
                                         </label>
-                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LetraContent.png" id="n4c-eI-6EA">
-                                            <rect key="frame" x="31" y="23" width="259" height="220"/>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Screen Shot 2025-05-29 at 12.44.45.png" id="n4c-eI-6EA">
+                                            <rect key="frame" x="31" y="21" width="259" height="220"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        </imageView>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LetraContent.png" id="0Vd-rT-I09">
+                                            <rect key="frame" x="31" y="21" width="259" height="220"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         </imageView>
                                     </subviews>
                                 </tableViewCellContentView>
                                 <color key="backgroundColor" red="0.0" green="0.34509803921568627" blue="0.34509803921568627" alpha="1" colorSpace="calibratedRGB"/>
                                 <connections>
+                                    <outlet property="Toverlay" destination="0Vd-rT-I09" id="tDN-2Y-ai8"/>
                                     <outlet property="dateandName" destination="ylX-Xp-xMt" id="i12-hM-sG2"/>
                                     <outlet property="footer" destination="t8R-5Z-ieL" id="GE2-xn-ehi"/>
+                                    <outlet property="thumbnail" destination="n4c-eI-6EA" id="zPv-kw-0CX"/>
                                 </connections>
                             </tableViewCell>
                         </prototypes>
@@ -253,7 +259,7 @@
                             <outlet property="delegate" destination="gL3-3n-OD0" id="FY1-xo-MaK"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Home" id="k9p-GB-FQH"/>
+                    <navigationItem key="navigationItem" title="Featured" id="k9p-GB-FQH"/>
                     <connections>
                         <outlet property="tableView" destination="huk-Fj-xU5" id="bfG-cj-bAw"/>
                         <segue destination="w8i-wF-Tx6" kind="push" identifier="to postview" id="GXS-Ea-OF9"/>
@@ -428,7 +434,7 @@
             <objects>
                 <tableViewController id="4ob-Gf-U6c" customClass="XMLAppViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="jgr-Qt-Ekf">
-                        <rect key="frame" x="0.0" y="64" width="320" height="504"/>
+                        <rect key="frame" x="0.0" y="64" width="320" height="455"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <view key="tableHeaderView" contentMode="scaleToFill" id="3MD-Hh-f9Z">
@@ -1034,7 +1040,7 @@
             </objects>
             <point key="canvasLocation" x="-1535" y="2238"/>
         </scene>
-        <!--App Tab View Controller - Apps-->
+        <!--App Tab View Controller - Apps & Projects-->
         <scene sceneID="nAZ-Hx-8xX">
             <objects>
                 <tableViewController id="oHh-7M-MfU" customClass="XMLAppTabViewController" sceneMemberID="viewController">
@@ -1095,7 +1101,7 @@
                             <outlet property="delegate" destination="oHh-7M-MfU" id="hsf-Lq-ziQ"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Apps" id="f0s-3K-aOQ"/>
+                    <navigationItem key="navigationItem" title="Apps &amp; Projects" id="f0s-3K-aOQ"/>
                     <connections>
                         <segue destination="4ob-Gf-U6c" kind="push" identifier="to appview" id="mpc-2p-PpS"/>
                     </connections>
@@ -1353,6 +1359,7 @@
         <image name="PostBody.png" width="550" height="501"/>
         <image name="Postbody-News.png" width="550" height="212"/>
         <image name="Postbody-START.png" width="275" height="277"/>
+        <image name="Screen Shot 2025-05-29 at 12.44.45.png" width="139" height="133"/>
         <image name="avatarShadow.png" width="115" height="115"/>
         <image name="body-postview.png" width="602" height="58"/>
         <image name="fancySEP.png" width="320" height="15"/>
@@ -1368,8 +1375,8 @@
         <simulatedScreenMetrics key="destination" type="retina4"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="Phy-xN-3w7"/>
+        <segue reference="GXS-Ea-OF9"/>
+        <segue reference="mpc-2p-PpS"/>
         <segue reference="fbG-5U-Qwb"/>
-        <segue reference="5yG-a7-wuJ"/>
     </inferredMetricsTieBreakers>
 </document>

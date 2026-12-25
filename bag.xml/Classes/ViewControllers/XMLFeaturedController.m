@@ -101,6 +101,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     XMLPost *currentPost = self.posts[indexPath.row];
     
+    
     if(currentPost.type == 2) { //regular
         static NSString *cellIdentifier = @"aaaaaaaa";
         XMLHomeTableViewCell *godahCell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
@@ -118,6 +119,17 @@
         
         godahCell.footer.text = currentPost.title;
         godahCell.dateandName.text = [NSString stringWithFormat:@"by %@ :: %@", currentPost.authorName, currentPost.date];
+        //godahCell.thumbnail.image = /*currentPost.;*/nil;
+        //idk what im doing, not comment.
+        UIBezierPath *path = [UIBezierPath bezierPathWithRoundedRect:godahCell.thumbnail.bounds
+                                                   byRoundingCorners:(UIRectCornerTopLeft | UIRectCornerTopRight)
+                                                         cornerRadii:CGSizeMake(11.0, 11.0)];
+        
+        CAShapeLayer *mask = [CAShapeLayer layer];
+        mask.frame = godahCell.thumbnail.bounds;
+        mask.path = path.CGPath;
+        
+        godahCell.thumbnail.layer.mask = mask;
         
         //no summary
         return godahCell;

@@ -10,7 +10,9 @@
 
 @interface XMLHomeTableViewCell : UITableViewCell
 
+@property (weak, nonatomic) IBOutlet UIImageView *Toverlay;
 @property (weak, nonatomic) IBOutlet UILabel *footer;
 @property (weak, nonatomic) IBOutlet UILabel *dateandName;
 @property (weak, nonatomic) IBOutlet UITextView *contentText;
+@property (weak, nonatomic) IBOutlet UIImageView *thumbnail;
 @end

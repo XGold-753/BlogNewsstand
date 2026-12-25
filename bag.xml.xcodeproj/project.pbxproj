@@ -143,7 +143,7 @@
 		0ACB92822DD4AA700009FDD2 /* XMLPost.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLPost.h; sourceTree = "<group>"; };
 		0ACB92832DD4AA700009FDD2 /* XMLPost.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLPost.m; sourceTree = "<group>"; };
 		0ACB92852DD4AE7B0009FDD2 /* XMLFeaturedController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLFeaturedController.h; sourceTree = "<group>"; };
-		0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLFeaturedController.m; sourceTree = "<group>"; };
+		0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XMLFeaturedController.m; path = ../ViewControllers/XMLFeaturedController.m; sourceTree = "<group>"; };
 		0AD0C49B2DE5EB1C002CC84D /* NewReleaseSablone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NewReleaseSablone.png; sourceTree = "<group>"; };
 		0AE3C2A22DEC6C4F00DF62A5 /* XMLApp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLApp.h; sourceTree = "<group>"; };
 		0AE3C2A32DEC6C4F00DF62A5 /* XMLApp.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLApp.m; sourceTree = "<group>"; };
@@ -291,7 +291,6 @@
 				0A14E2B12DD1005E00F72409 /* XMLObjectTestView.h */,
 				0A14E2B22DD1005E00F72409 /* XMLObjectTestView.m */,
 				0ACB92852DD4AE7B0009FDD2 /* XMLFeaturedController.h */,
-				0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */,
 				0AECF7FC2DD4ECE30021F3F4 /* XMLPostsViewController.h */,
 				0AECF7FD2DD4ECE30021F3F4 /* XMLPostsViewController.m */,
 				0AF66F7A2DD8C0E200F5E204 /* XMLAboutViewController.h */,
@@ -339,6 +338,7 @@
 				0A29FC932DE3452F00EEAE36 /* XMLPostCell.h */,
 				0A29FC942DE3452F00EEAE36 /* XMLPostCell.m */,
 				0AF5CAD62DE60BA2009E11AB /* XMLUserTableViewCell.h */,
+				0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */,
 				0AF5CAD72DE60BA3009E11AB /* XMLUserTableViewCell.m */,
 				904AB0E12E95A983003F9961 /* XMLHomeTableViewCell.h */,
 				904AB0E22E95A983003F9961 /* XMLHomeTableViewCell.m */,

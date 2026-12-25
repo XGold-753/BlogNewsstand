@@ -37,8 +37,13 @@
     } else if(IS_IPHONE_3GS) {
         self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG"]];
     }
+    if(VERSION_MIN(@"6.0")) {
+        self.tableView.contentInset = UIEdgeInsetsMake(-3.0f, 0, 0, 0);
+    } else if(VERSION_MIN(@"7.0")){}
+    
     [self.tableView reloadData];
 }
+
 
 - (void)loadApps {
     //responder
@@ -143,6 +148,7 @@
     [headerView addSubview:label];
     return headerView;
 }
+
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     
     return [self.sortedCategoryIDs count];

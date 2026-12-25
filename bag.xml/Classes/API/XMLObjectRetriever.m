@@ -21,7 +21,6 @@
            NSURL *randomEndpoint = [NSURL URLWithString:[NSString stringWithFormat:@"%@/amber/object?a=%@&b=%@&c=%@&client=2", kAPIURL, CurrentVersionAmalgumHash, [XMLKeychainUtility loadStringForKey:@"uniqueAppID"], appVersion]];
            NSURLResponse *response;
            NSError *error;
-           NSLog(@"%@", randomEndpoint);
            
            NSMutableURLRequest *request = [[NSMutableURLRequest alloc] init];
            [request setURL:randomEndpoint];
@@ -100,7 +99,6 @@
                    
                    //app cache
                    for (NSDictionary *appDict in appsArray) {
-                       NSLog(@"%@", appDict);
                        NSFetchRequest *fetchRequest = [NSFetchRequest fetchRequestWithEntityName:@"App"];
                        fetchRequest.predicate = [NSPredicate predicateWithFormat:@"appID == %@", appDict[@"appID"]];
                        
@@ -131,11 +129,6 @@
                        [app setValue:appDict[@"date"] forKey:@"date"];
                        [app setValue:appDict[@"icon"] forKey:@"icon"];
                        [app setValue:appDict[@"itmlLink"] forKey:@"itmlLink"];
-                       
-                       
-                       
-                       
-                       
                        
                    }
                    

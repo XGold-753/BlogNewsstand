@@ -19,4 +19,7 @@
 
 @property NSMutableArray *posts;
 
+@property (nonatomic, strong) NSArray *sortedCategoryIDs;
+@property (nonatomic, strong) NSDictionary *postsByCategory;
+@property (nonatomic, strong) NSDictionary *categoryNames;
 @end

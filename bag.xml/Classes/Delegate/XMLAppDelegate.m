@@ -20,10 +20,19 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     
-    [UINavigationBar.appearance setBackgroundImage:[UIImage imageNamed:@"DarkUITitleBarBG"] forBarMetrics:UIBarMetricsDefault];
-    //[[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]} forState:UIControlStateNormal];
-    [[UITabBar appearance] setBackgroundImage:[UIImage imageNamed:@"D-UITabBarBG"]];
-    [[UITabBar appearance] setSelectionIndicatorImage:[UIImage imageNamed:@"D-ControlState"]];
+    //vercheck trust
+    if(VERSION_MIN(@"6.0")) {
+        [UINavigationBar.appearance setBackgroundImage:[UIImage imageNamed:@"DarkUITitleBarBG"] forBarMetrics:UIBarMetricsDefault];
+        //[[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]} forState:UIControlStateNormal];
+        [[UITabBar appearance] setBackgroundImage:[UIImage imageNamed:@"D-UITabBarBG"]];
+        [[UITabBar appearance] setSelectionIndicatorImage:[UIImage imageNamed:@"D-ControlState"]];
+        
+    } else if(VERSION_MIN(@"7.0")) {
+        NSLog(@"ios 7");
+    } else { //inshallah works idk if it does
+    }
+
+    //maybe later tweak for 5
     
     if ([XMLKeychainUtility checkStringForKey:@"uniqueAppID"] == nil) {
         [XMLUtility FLSetSID];

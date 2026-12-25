@@ -78,7 +78,7 @@
                     exit(0);
                 
                 if(update) {
-                    //[self alert:innerData[@"title"] withMessage:innerData[@"message"]];
+                    [self alert:innerData[@"title"] withMessage:innerData[@"message"]];
                 }
             } else {
                 return;

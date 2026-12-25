@@ -30,7 +30,7 @@
     self.avatar.image = self.user.avatar;
     self.uname.text = self.user.username;
     self.un2.text = self.user.displayName;
-    self.acc.text = @"::3 posts, 2 releases and 5 apps.";
+    
     [self.dismissal setBackgroundImage:[UIImage imageNamed:@"UINavigationBarDoneButton"] forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
     [self.dismissal setBackgroundImage:[UIImage imageNamed:@"UINavigationBarDoneButtonPressed"] forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
     [self.dismissal setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:85/255.0 green:85/255.0 blue:85/255.0 alpha:1.0], UITextAttributeTextShadowColor: [UIColor colorWithRed:212/255.0 green:212/255.0 blue:212/255.0 alpha:1.0],
@@ -90,7 +90,7 @@
     
     for (NSManagedObject *post in results) {
         XMLPost *newPost = XMLPost.new;
-
+        NSLog(@"%@ post", post);
         newPost.title = [post valueForKey:@"title"];
         newPost.date = [post valueForKey:@"date"];
         newPost.text = [post valueForKey:@"text"];
@@ -120,7 +120,6 @@
     }
     
     for (NSManagedObject *app in appResults) {
-        NSLog(@"%@", app);
         XMLApp *newApp = XMLApp.new;
         
         newApp.appID = [[app valueForKey:@"appID"] intValue];
@@ -148,39 +147,37 @@
     
     dispatch_async(dispatch_get_main_queue(), ^{
         [self.tableView reloadData];
-    });
-    
-    NSLog(@"Fetched %d posts and %d apps", [self.posts count], [self.apps count]);
+        self.acc.text = [NSString stringWithFormat:@"::%lu posts, %lu releases and %lu apps.",
+                         (unsigned long)[[self postsForType:2] count],
+                         (unsigned long)[[self postsForType:3] count],
+                         (unsigned long)self.apps.count];    });
 }
 
-
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 0) {
-        NSInteger count = 0;
-        for(XMLPost *post in self.posts) {
-            if(post.type == 2) {
-                count++;
-            }
-        }
-        return count;
-    } else if (section == 1) {
-        NSInteger count = 0;
-        for(XMLPost *post in self.posts) {
-            if(post.type == 3) {
-                count++;
-            }
-        }
-        return count;
-    } else if(section == 2) {
-        NSInteger count = 0;
-        for(XMLApp *app in self.apps) {
-            count++;
-        }
-        return count;
-    }
+    if (section == 0) return [[self postsForType:2] count];
+    if (section == 1) return [[self postsForType:3] count];
+    if (section == 2) return self.apps.count;
     
     return 0;
 }
+
+//with helper
+
+
+- (NSArray *)postsForType:(NSInteger)type {
+    NSMutableArray *filtered = [NSMutableArray array];
+    
+    for (XMLPost *post in self.posts) {
+        if (post.type == type) {
+            [filtered addObject:post];
+        }
+    }
+    
+    return filtered;
+}
+//i ran out of ideas why the table is empty.
+
+
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return 3;
@@ -220,9 +217,10 @@
     return headerView;
 }
 
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    XMLPost *currentPost = self.posts[indexPath.row];
     if (indexPath.section == 0) { //type 2
+        XMLPost *currentPost = [self postsForType:2][indexPath.row];
         XMLPostCell *cell = [tableView dequeueReusableCellWithIdentifier:@"POST"];
         cell.heading.text = currentPost.title;
         cell.spoiler.text = [NSString stringWithFormat:@"by %@ :: %@", currentPost.authorName, currentPost.date];
@@ -233,6 +231,8 @@
         
         return cell;
     } else if (indexPath.section == 1) { //type 3
+        XMLPost *currentPost = [self postsForType:3][indexPath.row];
+
         XMLPostCell *cell = [tableView dequeueReusableCellWithIdentifier:@"RELEASE"];
         cell.heading.text = currentPost.title;
         cell.spoiler.text = [NSString stringWithFormat:@"by %@ :: %@", currentPost.authorName, currentPost.date];
@@ -245,7 +245,7 @@
     } else if (indexPath.section == 2) { //app
         XMLApp *currentApp = self.apps[indexPath.row];
         XMLAPPCELL *cell = [tableView dequeueReusableCellWithIdentifier:@"APP"];
-        cell.appIcon.image = [UIImage imageNamed:@"Display-App-Icon"];
+        cell.appIcon.image = currentApp.appIcon;
         cell.title.text = currentApp.appName;
         cell.count.text = [NSString stringWithFormat:@"%d", indexPath.row + 1];
         cell.spoiler.text = [NSString stringWithFormat:@"%@ :: by %@",currentApp.version, currentApp.authorName];

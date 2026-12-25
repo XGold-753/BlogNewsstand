@@ -27,8 +27,6 @@
 
 - (void)viewDidLoad {
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(loadPosts) name:@"REFRESH" object:nil];
-    //Initiate Post Load Sequence
-    [self loadPosts];
     NSLog(@"load post");
     //Visual
     if(IS_IPHONE_5) {
@@ -47,17 +45,19 @@
         XMLAppDelegate *appDelegate = (XMLAppDelegate *)[[UIApplication sharedApplication] delegate];
         NSManagedObjectContext *context = appDelegate.managedObjectContext;
         
-        self.posts = [NSMutableArray array];
+        NSMutableArray *loadedPosts = [NSMutableArray array];
         
         NSFetchRequest *fetchRequest = [NSFetchRequest fetchRequestWithEntityName:@"Post"];
         fetchRequest.sortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"date" ascending:NO]];
+        
         NSArray *fetchedPosts = [context executeFetchRequest:fetchRequest error:nil];
-        for(XMLPost *post in fetchedPosts) {
-            XMLPost *newPost = XMLPost.new;
-            
+        
+        for (NSManagedObject *post in fetchedPosts) {
             if ([[post valueForKey:@"isFeatured"] boolValue] == YES) {
                 continue;
             }
+            NSLog(@"%@", post);
+            XMLPost *newPost = XMLPost.new;
             
             newPost.title = [post valueForKey:@"title"];
             newPost.date = [post valueForKey:@"date"];
@@ -72,22 +72,53 @@
             newPost.type = [[post valueForKey:@"type"] intValue];
             newPost.postID = [[post valueForKey:@"postID"] intValue];
             newPost.authorID = [[post valueForKey:@"author"] intValue];
+            
+            newPost.categoryID = [[post valueForKey:@"categoryID"] intValue];
+            newPost.categoryName = [post valueForKey:@"categoryName"];
+            
             float contentWidth = UIScreen.mainScreen.bounds.size.width - 30;
             CGSize textSize = [newPost.text sizeWithFont:[UIFont systemFontOfSize:16]
-                                          constrainedToSize:CGSizeMake(contentWidth, MAXFLOAT)
-                                              lineBreakMode:NSLineBreakByWordWrapping];
+                                       constrainedToSize:CGSizeMake(contentWidth, MAXFLOAT)
+                                           lineBreakMode:NSLineBreakByWordWrapping];
+            
             newPost.tCH = textSize.height + 75;
             
-            //lets say we also want to create an XMLUser property. we do have newPost.authorID, and in the keychain under the User entity you can fetch the user with the id. Well, go ahead and implement that.
-            NSLog(@"how many times?");
-            [self.posts addObject:newPost];
+            [loadedPosts addObject:newPost];
         }
         
         dispatch_async(dispatch_get_main_queue(), ^{
+            self.posts = loadedPosts;
             [self.tableView reloadData];
+            [self buildCategoriesFromPosts];
+            NSLog(@"Categories count: %lu", (unsigned long)self.sortedCategoryIDs.count);
         });
     });
+}
+//lets say we also want to create an XMLUser property. we do have newPost.authorID, and in the keychain under the User entity you can fetch the user with the id. Well, go ahead and implement that.
 
+
+- (void)buildCategoriesFromPosts {
+    
+    NSMutableDictionary *groups = [NSMutableDictionary dictionary];
+    NSMutableDictionary *names  = [NSMutableDictionary dictionary];
+    
+    for (XMLPost *post in self.posts) {
+        
+        NSNumber *catID = [NSNumber numberWithInt:post.categoryID];
+        
+        if (![groups objectForKey:catID]) {
+            [groups setObject:[NSMutableArray array] forKey:catID];
+            [names setObject:post.categoryName forKey:catID];
+        }
+        
+        [[groups objectForKey:catID] addObject:post];
+    }
+    
+    // sort category IDs ascending
+    self.sortedCategoryIDs = [[groups allKeys] sortedArrayUsingSelector:@selector(compare:)];
+    
+    self.postsByCategory = groups;
+    self.categoryNames  = names;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -99,20 +130,64 @@
     }
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSLog(@"%i", self.posts.count);
-    return self.posts.count;
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    return 44;
 }
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    
+    UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 44)];
+    UIImageView *backgroundImageView = [[UIImageView alloc] initWithFrame:headerView.bounds];
+    backgroundImageView.contentMode = UIViewContentModeScaleToFill;
+    backgroundImageView.image = [UIImage imageNamed:@"Felt-Separator"];
+    [headerView addSubview:backgroundImageView];
+    
+    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(10, 0, tableView.frame.size.width - 20, 44)];
+    label.textColor = [UIColor colorWithRed:67.0/255.0 green:67.0/255.0 blue:67.0/255.0 alpha:1.0];
+    
+    label.layer.shadowColor = [UIColor colorWithRed:1.0 green:1.0 blue:1.0 alpha:1.0].CGColor;
+    label.layer.shadowOffset = CGSizeMake(0, 1);
+    label.backgroundColor = [UIColor clearColor];
+    label.font = [UIFont boldSystemFontOfSize:18.0];
+    
+    
+    [headerView addSubview:backgroundImageView];
+    NSNumber *catID = [self.sortedCategoryIDs objectAtIndex:section];
+    label.text = [self.categoryNames objectForKey:catID];
+    [headerView addSubview:label];
+    return headerView;
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    
+    return [self.sortedCategoryIDs count];
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    
+    NSNumber *catID = [self.sortedCategoryIDs objectAtIndex:section];
+    NSArray *postsInCategory = (NSArray *)[self.postsByCategory objectForKey:catID];
+    return [postsInCategory count];
+}
+
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     static NSString *cellIdentifier = @"Cell";
     XMLPostCell *godahCell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
     
     if (indexPath.row < self.posts.count) {
-        XMLPost *currentPost = self.posts[indexPath.row];
+        
+        NSNumber *catID = [self.sortedCategoryIDs objectAtIndex:indexPath.section];
+        NSArray *postsInCategory = (NSArray *)[self.postsByCategory objectForKey:catID];
+        XMLPost *currentPost = [postsInCategory objectAtIndex:indexPath.row];
+        
         godahCell.heading.text = currentPost.title;
         godahCell.spoiler.text = [NSString stringWithFormat:@"by %@ :: %@", currentPost.authorName, currentPost.date];
         godahCell.count.text = [NSString stringWithFormat:@"%d", indexPath.row + 1];
+        
+        BOOL isLastRow =
+        indexPath.row == [postsInCategory count] - 1;
+        godahCell.separato.hidden = isLastRow;
     } else {
         godahCell.textLabel.text = @"Loading...";
         godahCell.detailTextLabel.text = @"Please wait";
