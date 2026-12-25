@@ -1,2 +1,2 @@
-# BlogNewsstand
- my own blog app "bag.xml" as a newsstand app ^^
+# bag.xml Blog
+ My own blog application for iOS 6+
