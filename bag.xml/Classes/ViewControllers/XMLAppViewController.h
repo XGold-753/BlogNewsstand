@@ -15,6 +15,8 @@
 #import "XMLUserTableViewCell.h"
 #import "XMLPostContent.h"
 #import "XMLAppViewController.h"
+#import "XMLMiscAppInfoCell.h"
+#import "XMLUpdateNewsTableViewCell.h"
 
 #import "XMLAppDelegate.h"
 #import "XMLUtility.h"
@@ -29,8 +31,9 @@
 @property XMLApp *selectedapp;
 @property XMLUser *selecteduser;
 @property (weak, nonatomic) IBOutlet UILabel *nameLabel;
-@property (weak, nonatomic) IBOutlet UILabel *verLabel;
 @property (weak, nonatomic) IBOutlet UIImageView *appIcon;
-@property (weak, nonatomic) IBOutlet UILabel *publisherName;
+@property (weak, nonatomic) IBOutlet UILabel *extraLabel;
+@property (weak, nonatomic) IBOutlet UIButton *actionButton;
+
 
 @end

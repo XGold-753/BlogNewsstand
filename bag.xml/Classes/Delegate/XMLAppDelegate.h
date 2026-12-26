@@ -21,8 +21,8 @@
 #define VERSION_MIN(v)  ([[[UIDevice currentDevice] systemVersion] compare:v options:NSNumericSearch] != NSOrderedAscending)
 
 #define updateChecks YES
-#define kAPIURL @"http://api.bag-xml.com:5000"
-#define LUtilityEndpoint @"http://api.bag-xml.com:5000"
+#define kAPIURL @"http://api.bag-xml.com"
+#define LUtilityEndpoint @"http://api.bag-xml.com"
 
 #define appVersion [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleShortVersionString"]
 #define CurrentVersionAmalgumHash @"XMLDEBUG"
@@ -36,3 +36,15 @@
 @property (readonly, strong, nonatomic) NSPersistentStoreCoordinator *persistentStoreCoordinator;
 
 @end
+
+
+//roadmap to end
+/*
+ - fixed api url
+ 
+ finish app page
+ finish about
+ 
+ populate with posts
+ 
+ */

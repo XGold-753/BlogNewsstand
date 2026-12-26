@@ -109,6 +109,8 @@
 		90BF524830DF0A71004F9C6D /* info.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524630DF0A71004F9C6D /* info.png */; };
 		90BF524930DF0A71004F9C6D /* info@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524730DF0A71004F9C6D /* info@2x.png */; };
 		90BF524D30DF186B004F9C6D /* NewsstandIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524C30DF186B004F9C6D /* NewsstandIcon.png */; };
+		90D096F030E0096200D3A4FA /* XMLMiscAppInfoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 90D096EF30E0096200D3A4FA /* XMLMiscAppInfoCell.m */; };
+		90D096F330E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 90D096F230E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -253,6 +255,10 @@
 		90BF524630DF0A71004F9C6D /* info.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = info.png; sourceTree = "<group>"; };
 		90BF524730DF0A71004F9C6D /* info@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "info@2x.png"; sourceTree = "<group>"; };
 		90BF524C30DF186B004F9C6D /* NewsstandIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NewsstandIcon.png; sourceTree = "<group>"; };
+		90D096EE30E0096200D3A4FA /* XMLMiscAppInfoCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLMiscAppInfoCell.h; sourceTree = "<group>"; };
+		90D096EF30E0096200D3A4FA /* XMLMiscAppInfoCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLMiscAppInfoCell.m; sourceTree = "<group>"; };
+		90D096F130E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLUpdateNewsTableViewCell.h; sourceTree = "<group>"; };
+		90D096F230E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLUpdateNewsTableViewCell.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -340,6 +346,7 @@
 		0ACB92882DD4AFC10009FDD2 /* Cells */ = {
 			isa = PBXGroup;
 			children = (
+				90D096ED30E006CA00D3A4FA /* AppPage */,
 				0A70C76A2DE4F68E000D0DF4 /* XMLTextContentCell.xib */,
 				0AF66F802DDA118600F5E204 /* XMLPostContent.h */,
 				0AF66F812DDA118600F5E204 /* XMLPostContent.m */,
@@ -682,6 +689,17 @@
 			path = Base64;
 			sourceTree = "<group>";
 		};
+		90D096ED30E006CA00D3A4FA /* AppPage */ = {
+			isa = PBXGroup;
+			children = (
+				90D096EE30E0096200D3A4FA /* XMLMiscAppInfoCell.h */,
+				90D096EF30E0096200D3A4FA /* XMLMiscAppInfoCell.m */,
+				90D096F130E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.h */,
+				90D096F230E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m */,
+			);
+			path = AppPage;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -852,6 +870,7 @@
 				0AE3C2A42DEC6C4F00DF62A5 /* XMLApp.m in Sources */,
 				9064B78F30DEAA0800FA8B80 /* Base64.m in Sources */,
 				5B6C2E2B2C231C4C00CE7732 /* main.m in Sources */,
+				90D096F030E0096200D3A4FA /* XMLMiscAppInfoCell.m in Sources */,
 				5B6C2E2A2C231C4C00CE7732 /* XMLAppDelegate.m in Sources */,
 				0A8C63912DBA56AC00BB864F /* XMLObjectRetriever.m in Sources */,
 				0A14E2B02DD0FF5400F72409 /* XMLUser.m in Sources */,
@@ -859,6 +878,7 @@
 				904AB0E32E95A983003F9961 /* XMLHomeTableViewCell.m in Sources */,
 				0A29FC952DE3452F00EEAE36 /* XMLPostCell.m in Sources */,
 				5B2594342C380DC20081AD40 /* SVProgressHUD.m in Sources */,
+				90D096F330E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m in Sources */,
 				901080552F13E76700A9AB90 /* XMLAppTabViewController.m in Sources */,
 				0AB0DD852DBE52B400136528 /* XMLCoreDataModel.xcdatamodeld in Sources */,
 				0AF5CAD82DE60BA3009E11AB /* XMLUserTableViewCell.m in Sources */,

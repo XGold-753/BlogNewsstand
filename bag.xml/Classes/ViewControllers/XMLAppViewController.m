@@ -13,14 +13,11 @@
  @interface XMLApp : NSObject
  
  @property int appID;
- @property int authorID;
- @property int *categoryID;
- 
+
  @property NSString *appName;
- @property NSString *authorName;
- @property NSString *categoryName;
+
  @property NSString *date;
- @property NSString *desc;
+
  @property NSString *icon;
  @property UIImage *appIcon;
  @property NSString *itmlLink;
@@ -49,8 +46,7 @@
     
     //infer selected paramaters to here
     self.nameLabel.text = self.selectedapp.appName;
-    self.verLabel.text = self.selectedapp.version;
-    self.publisherName.text = [NSString stringWithFormat:@"by %@ :: %@", self.selectedapp.authorName, self.selectedapp.date];
+    self.extraLabel.text = [NSString stringWithFormat:@"v%@ :: %@", self.selectedapp.version, self.selectedapp.authorName];
     self.appIcon.image = self.selectedapp.appIcon;
     
     if(IS_IPHONE_5) {
@@ -72,7 +68,7 @@
 //Sections need to be re-done
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 2;
+    return 4;
 }//static nonsectioned
 
 
@@ -82,6 +78,10 @@
     if (indexPath.row == 0) {
         return self.selectedapp.desclength;
     } else if (indexPath.row == 1) {
+        return 141.0;
+    } else if(indexPath.row == 2) {
+        return 128.0;
+    } else if(indexPath.row == 3) {
         return 71.0;
     }
     return 71.0;
@@ -105,6 +105,19 @@
         cell.textContent.scrollEnabled = NO;
         return cell;
     } else if (indexPath.row == 1) {
+        static NSString *cellIdentifier = @"detail";
+        XMLUpdateNewsTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        return cell;
+
+        
+    } else if (indexPath.row == 2) {
+        static NSString *cellIdentifier = @"newfeatures";
+        XMLUserTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        
+        return cell;
+        
+        
+    } else if (indexPath.row == 3) {
         static NSString *cellIdentifier = @"Userinfo";
         XMLUserTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
         
@@ -115,7 +128,6 @@
         cell.t.text = [NSString stringWithFormat:@"by %@ :: %@", self.selecteduser.username, self.selectedapp.date];
         //xthinlabel thicklabel und avatar
         return cell;
-        
     }
     
     return nil;
