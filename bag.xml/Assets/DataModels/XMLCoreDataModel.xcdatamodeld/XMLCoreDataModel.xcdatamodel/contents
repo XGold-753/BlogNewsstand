@@ -3,6 +3,7 @@
     <entity name="App" syncable="YES">
         <attribute name="appID" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
         <attribute name="appName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="appOrTweak" optional="YES" attributeType="Boolean" syncable="YES"/>
         <attribute name="authorID" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
         <attribute name="authorName" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="categoryID" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
@@ -10,7 +11,10 @@
         <attribute name="date" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="desc" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="icon" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="isMobile" optional="YES" attributeType="Boolean" syncable="YES"/>
         <attribute name="itmlLink" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="minimumOSVersion" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="patchNotes" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="publisher" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="version" optional="YES" attributeType="String" syncable="YES"/>
     </entity>
@@ -38,7 +42,7 @@
         <attribute name="verified" optional="YES" attributeType="Boolean" syncable="YES"/>
     </entity>
     <elements>
-        <element name="App" positionX="-1773" positionY="-720" width="128" height="225"/>
+        <element name="App" positionX="-1773" positionY="-720" width="128" height="285"/>
         <element name="Post" positionX="-1773" positionY="-792" width="128" height="255"/>
         <element name="User" positionX="-1899" positionY="-828" width="378" height="118"/>
     </elements>

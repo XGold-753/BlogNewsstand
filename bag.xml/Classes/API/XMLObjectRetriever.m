@@ -122,6 +122,8 @@
                        }
                        NSDictionary *authorContent = [appDict objectForKey:@"author"];
                        NSDictionary *category = [appDict objectForKey:@"category"];
+                       NSDictionary *compatibility = [appDict objectForKey:@"compInfo"];
+                       NSDictionary *versions = [appDict objectForKey:@"versionInfo"];
                        [app setValue:appDict[@"appID"] forKey:@"appID"];
                        [app setValue:appDict[@"authorID"] forKey:@"authorID"];
                        [app setValue:category[@"categoryID"] forKey:@"categoryID"];
@@ -131,7 +133,14 @@
                        [app setValue:appDict[@"name"] forKey:@"appName"];
                        
                        [app setValue:appDict[@"publisher"] forKey:@"publisher"];
-                       [app setValue:appDict[@"version"] forKey:@"version"];
+                       //!!!!!!!!!! impoortant portant not poor >:(
+                       [app setValue:versions[@"version"] forKey:@"version"];
+                       [app setValue:compatibility[@"minimumOS"] forKey:@"minimumOSVersion"];
+                       [app setValue:versions[@"whatsNew"] forKey:@"patchNotes"];
+                       
+                       [app setValue:compatibility[@"isMobile"] forKey:@"isMobile"];//b
+                       [app setValue:compatibility[@"isApp"] forKey:@"appOrTweak"];//b
+                       
                        [app setValue:appDict[@"description"] forKey:@"desc"];
                        
                        [app setValue:appDict[@"date"] forKey:@"date"];

@@ -106,14 +106,38 @@
         return cell;
     } else if (indexPath.row == 1) {
         static NSString *cellIdentifier = @"detail";
-        XMLUpdateNewsTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        XMLMiscAppInfoCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        /*
+         types
+         @property (weak, nonatomic) IBOutlet UILabel *devicecompat;
+         @property (weak, nonatomic) IBOutlet UILabel *vercompat;
+         
+         @property (weak, nonatomic) IBOutlet UILabel *typerequirements;
+         @property (weak, nonatomic) IBOutlet UILabel *tweakorapp;
+         */
+        //iPhone and iPod Touch = mobile
+        //compat missing
+        //app type missing
+        
+        
+        //Device type 1 = mobile, app type 1 Not to mistake with other types means application and no substrate tweak
+        
+        //backend ill add these keys: mobile / ipad, bool.  app type bool between tweak and app. compat js what it R E Q U I R E S! ! ! ! ! ! ! !  ! ! !  ! ! ! !  alr
+        cell.vercompat.text = [NSString stringWithFormat:@"Requires: %@", nil];
+        cell.devicecompat.text = [NSString stringWithFormat:@"Works with %@", nil]; //unimplemented
+        //space
+        cell.tweakorapp.text = [NSString stringWithFormat:@"%@", nil];
+        cell.typerequirements.text = [NSString stringWithFormat:@"%@", nil];
+        
         return cell;
 
         
     } else if (indexPath.row == 2) {
         static NSString *cellIdentifier = @"newfeatures";
-        XMLUserTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+        XMLUpdateNewsTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
         
+        cell.patchnoteTitle.text = [NSString stringWithFormat:@"Update Notes (v%@)", nil];
+        cell.patchnoteContent.text = [NSString stringWithFormat:@"%@", nil];
         return cell;
         
         
