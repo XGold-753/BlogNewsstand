@@ -111,6 +111,8 @@
 		90BF524D30DF186B004F9C6D /* NewsstandIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524C30DF186B004F9C6D /* NewsstandIcon.png */; };
 		90D096F030E0096200D3A4FA /* XMLMiscAppInfoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 90D096EF30E0096200D3A4FA /* XMLMiscAppInfoCell.m */; };
 		90D096F330E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 90D096F230E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m */; };
+		90D096F630E020CC00D3A4FA /* FREE-Button.png in Resources */ = {isa = PBXBuildFile; fileRef = 90D096F430E020CC00D3A4FA /* FREE-Button.png */; };
+		90D096F730E020CC00D3A4FA /* FREE-Button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 90D096F530E020CC00D3A4FA /* FREE-Button@2x.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -259,6 +261,8 @@
 		90D096EF30E0096200D3A4FA /* XMLMiscAppInfoCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLMiscAppInfoCell.m; sourceTree = "<group>"; };
 		90D096F130E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLUpdateNewsTableViewCell.h; sourceTree = "<group>"; };
 		90D096F230E00CFA00D3A4FA /* XMLUpdateNewsTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLUpdateNewsTableViewCell.m; sourceTree = "<group>"; };
+		90D096F430E020CC00D3A4FA /* FREE-Button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "FREE-Button.png"; sourceTree = "<group>"; };
+		90D096F530E020CC00D3A4FA /* FREE-Button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "FREE-Button@2x.png"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -578,6 +582,8 @@
 		5B6C2E212C231C4700CE7732 /* Images */ = {
 			isa = PBXGroup;
 			children = (
+				90D096F430E020CC00D3A4FA /* FREE-Button.png */,
+				90D096F530E020CC00D3A4FA /* FREE-Button@2x.png */,
 				90BF524C30DF186B004F9C6D /* NewsstandIcon.png */,
 				0A796D392DE8723100BE6561 /* Screen Shot 2025-05-29 at 12.44.45.png */,
 				5B1701382C38B7CC00CA9AFB /* Tab Bar Assets */,
@@ -803,6 +809,7 @@
 				5B1A216F2D049B7E007BD6CE /* D-UITabBarBG.png in Resources */,
 				5BB8E4B12C3D8BA600593D5F /* DarkUITitleBarBG.png in Resources */,
 				5B1A218B2D05CB8D007BD6CE /* body-postview-ios7.png in Resources */,
+				90D096F730E020CC00D3A4FA /* FREE-Button@2x.png in Resources */,
 				5B1A21902D05CBA8007BD6CE /* A-TableViewBG-iOS7@2x.png in Resources */,
 				5B6C2E372C231D9400CE7732 /* AboutTableBG@R4.png in Resources */,
 				5B6C2E362C231D9400CE7732 /* AboutTableBG@2x.png in Resources */,
@@ -828,6 +835,7 @@
 				0A680D312DE7701F00AA7258 /* fancySEP@2x.png in Resources */,
 				0AF5CAD32DE6078D009E11AB /* LetraContent.png in Resources */,
 				5B1A217D2D05A7C7007BD6CE /* iOS7-Update.png in Resources */,
+				90D096F630E020CC00D3A4FA /* FREE-Button.png in Resources */,
 				5B4186122C38BF2A0000A3AC /* D-ControlState.png in Resources */,
 				90BF524D30DF186B004F9C6D /* NewsstandIcon.png in Resources */,
 				5B6C2DFD2C23197500CE7732 /* Main.storyboard in Resources */,

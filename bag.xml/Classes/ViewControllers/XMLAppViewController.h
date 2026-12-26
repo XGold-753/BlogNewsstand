@@ -35,5 +35,7 @@
 @property (weak, nonatomic) IBOutlet UILabel *extraLabel;
 @property (weak, nonatomic) IBOutlet UIButton *actionButton;
 
-
+@property NSString *devices;
+@property NSString *type;
+@property NSString *requirement;
 @end

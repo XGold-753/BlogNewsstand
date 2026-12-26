@@ -49,6 +49,20 @@
     self.extraLabel.text = [NSString stringWithFormat:@"v%@ :: %@", self.selectedapp.version, self.selectedapp.authorName];
     self.appIcon.image = self.selectedapp.appIcon;
     
+    if(self.selectedapp.isMobile == YES) {
+        self.devices = @"iPhone & iPod Touch";
+    } else {
+        self.devices = @"iPad";
+    }
+    
+    if(self.selectedapp.apptype == YES) {
+        self.type = @"Installable Application";
+        self.requirement = @"Requires AppSync Unified";
+    } else {
+        self.type = @"System Tweak";
+        self.requirement = @"Check Requirements in Cydia";
+    }
+    
     if(IS_IPHONE_5) {
         self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@R4"]];
     } else if(IS_IPHONE_4) {
@@ -62,6 +76,54 @@
     self.selectedapp = app;
     NSLog(@"loaded %@", _selectedapp.appName);
     [self.navigationItem setTitle:self.selectedapp.appName];
+    //now i know why it doesnt work
+    XMLAppDelegate *appDelegate = (XMLAppDelegate *)[[UIApplication sharedApplication] delegate];
+    NSManagedObjectContext *context = appDelegate.managedObjectContext;
+    
+    NSFetchRequest *fetchRequest = [NSFetchRequest fetchRequestWithEntityName:@"User"];
+    
+    // Assuming userID is an NSNumber or integer attribute
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"userID == %d", self.selectedapp.authorID];
+    [fetchRequest setPredicate:predicate];
+    [fetchRequest setFetchLimit:1];
+    NSArray *results = [context executeFetchRequest:fetchRequest error:nil];
+    
+    if (results.count > 0) {
+        NSManagedObject *user = results[0];
+        
+        XMLUser *authorIndeed = [XMLUser new];
+        authorIndeed.userID = [user valueForKey:@"userID"];
+        authorIndeed.username = [user valueForKey:@"username"];
+        authorIndeed.displayName = [user valueForKey:@"displayName"];
+        authorIndeed.verified = [user valueForKey:@"verified"];
+        
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+            NSString *base64String = [[user valueForKey:@"avatar"] stringByReplacingOccurrencesOfString:@"data:image/png;base64," withString:@""];
+            NSData *imageData = [NSData dataWithBase64EncodedString:base64String];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                authorIndeed.avatar = [UIImage imageWithData:imageData];
+                if (self.isViewLoaded) {
+                    [self.tableView reloadData];
+                }
+            });
+        });
+        self.selecteduser = authorIndeed;
+        
+        
+    } else {
+        NSLog(@"UFetchError");
+    }
+    
+    NSLog(@"se %i %@", self.selectedapp.authorID, self.selectedapp
+          .authorName);
+}
+
+//the DL (not the down low)
+- (IBAction)pressed:(id)sender {
+    NSLog(@"dl button pressed");
+    NSURL *actionLink = [NSURL URLWithString:self.selectedapp.itmlLink];
+    NSLog(@"link he come to town %@", actionLink);
+    [[UIApplication sharedApplication] openURL:actionLink];
 }
 
 
@@ -123,11 +185,11 @@
         //Device type 1 = mobile, app type 1 Not to mistake with other types means application and no substrate tweak
         
         //backend ill add these keys: mobile / ipad, bool.  app type bool between tweak and app. compat js what it R E Q U I R E S! ! ! ! ! ! ! !  ! ! !  ! ! ! !  alr
-        cell.vercompat.text = [NSString stringWithFormat:@"Requires: %@", nil];
-        cell.devicecompat.text = [NSString stringWithFormat:@"Works with %@", nil]; //unimplemented
+        cell.vercompat.text = [NSString stringWithFormat:@"Requires: iOS %@", self.selectedapp.minimumVersion];
+        cell.devicecompat.text = [NSString stringWithFormat:@"Works with %@", self.devices]; //unimplemented
         //space
-        cell.tweakorapp.text = [NSString stringWithFormat:@"%@", nil];
-        cell.typerequirements.text = [NSString stringWithFormat:@"%@", nil];
+        cell.tweakorapp.text = [NSString stringWithFormat:@"%@", self.type];
+        cell.typerequirements.text = [NSString stringWithFormat:@"%@", self.requirement];
         
         return cell;
 
@@ -146,8 +208,8 @@
         static NSString *cellIdentifier = @"newfeatures";
         XMLUpdateNewsTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
         
-        cell.patchnoteTitle.text = [NSString stringWithFormat:@"Update Notes (v%@)", nil];
-        cell.patchnoteContent.text = [NSString stringWithFormat:@"%@", nil];
+        cell.patchnoteTitle.text = [NSString stringWithFormat:@"Update Notes (v%@)", self.selectedapp.version];
+        cell.patchnoteContent.text = [NSString stringWithFormat:@"%@", self.selectedapp.patchNotes];
         return cell;
         
         
@@ -172,16 +234,15 @@
 //row will be changed, row.1 is not the user row forever
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
-    /*
-    if(indexPath.row == 1) {
-        [self performSegueWithIdentifier:@"to user" sender:self];
-    }*/
+    if(indexPath.row == 3) {
+        [self performSegueWithIdentifier:@"to-user" sender:self];
+    }
 }
 
 -(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender{
     
     //at last, the user...
-    if ([segue.identifier isEqualToString:@"to user"]) {
+    if ([segue.identifier isEqualToString:@"to-user"]) {
         UINavigationController *navController = (UINavigationController *)segue.destinationViewController;
         XMLUserContentViewController *userVC = (XMLUserContentViewController *)navController.topViewController;
         [userVC setSelectedUser:self.selecteduser];

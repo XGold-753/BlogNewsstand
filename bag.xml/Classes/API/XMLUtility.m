@@ -8,6 +8,8 @@
 
 #import "XMLUtility.h"
 
+static BOOL outdated = NO;
+
 @implementation XMLUtility
 
 + (void)FLSetSID {
@@ -80,6 +82,9 @@
                 
                 if(update) {
                     [self alert:innerData[@"title"] withMessage:innerData[@"message"]];
+                    outdated = YES;
+                } else {
+                    outdated = NO;
                 }
             } else {
                 return;
@@ -89,6 +94,14 @@
     }
     return;
 }
+
++ (BOOL)isOutdated {
+    return outdated;
+}
+//why do i think of the most complicated solution for the easiest problems?!!?!?! fgrahhdasfghf
+
+
+
 
 
 + (void)alert:(NSString*)title withMessage:(NSString*)message{

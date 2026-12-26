@@ -14,5 +14,7 @@
 @interface XMLAboutViewController : UITableViewController
 
 @property (weak, nonatomic) IBOutlet UILabel *versionLabel;
+@property (weak, nonatomic) IBOutlet UIButton *updateButton;
 
+@property (weak, nonatomic) IBOutlet UILabel *b;
 @end

@@ -23,6 +23,8 @@
 
 + (void)alert:(NSString*)title withMessage:(NSString*)message;
 
++ (BOOL)isOutdated;
+
 @property bool outdated;
 
 @end

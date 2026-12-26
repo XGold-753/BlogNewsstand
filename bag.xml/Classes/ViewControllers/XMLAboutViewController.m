@@ -21,11 +21,15 @@
                                           UITextAttributeTextShadowColor: [UIColor blackColor]
                                           };
     [self.navigationController.navigationBar setTitleTextAttributes:titleTextAttributes];
+    if([XMLUtility isOutdated]) {
+        self.updateButton.hidden = NO;
+    } else {
+        self.updateButton.hidden = YES;
+    }
 }
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
     
@@ -39,7 +43,20 @@
         self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG"]];
     }
     self.versionLabel.text = [NSString stringWithFormat:@"Version %@", appVersion];
+    NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+    [formatter setDateFormat:@"yyyy"];
+    
+    self.b.text = [NSString stringWithFormat:@"bag.xml :: %@", [formatter stringFromDate:[NSDate date]]];
 }
 
+- (IBAction)update:(id)sender {
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://bag-xml.com/projects/MobileMali/"]];
+}
+- (IBAction)bagxml:(id)sender {
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://bag-xml.com/"]];
+}
+- (IBAction)discord:(id)sender {
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://discord.bag-xml.com"]];
+}
 
 @end
