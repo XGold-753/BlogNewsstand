@@ -131,7 +131,17 @@
         
         return cell;
 
-        
+        /*
+         
+         Im done ofmg
+         
+         new
+         @property NSString *patchNotes;
+         @property NSString *minimumVersion;
+         
+         @property bool apptype;
+         @property bool isMobile;
+         */
     } else if (indexPath.row == 2) {
         static NSString *cellIdentifier = @"newfeatures";
         XMLUpdateNewsTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];

@@ -152,6 +152,21 @@
         newApp.publisher = [app valueForKey:@"publisher"];
         newApp.version = [app valueForKey:@"version"];
         
+        newApp.minimumVersion = [app valueForKey:@"minimumOSVersion"];
+        newApp.patchNotes = [app valueForKey:@"patchNotes"];
+        
+        newApp.apptype = [[app valueForKey:@"appOrTweak"] boolValue];
+        newApp.isMobile = [[app valueForKey:@"isMobile"] boolValue];
+        newApp.categoryID = [[app valueForKey:@"categoryID"] intValue];
+        newApp.categoryName = [app valueForKey:@"categoryName"];
+        /*
+         new
+         @property NSString *patchNotes;
+         @property NSString *minimumVersion;
+         
+         @property bool apptype;
+         @property bool isMobile;
+         */
         [self.apps addObject:newApp];
     }
     

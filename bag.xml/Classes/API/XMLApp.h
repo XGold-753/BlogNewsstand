@@ -19,12 +19,30 @@
 @property NSString *appName;
 @property NSString *authorName;
 @property NSString *categoryName;
+
 @property NSString *date;
 @property NSString *desc;
 @property NSString *icon;
+
+@property NSString *patchNotes;
+
 @property UIImage *appIcon;
+
 @property NSString *itmlLink;
 @property NSString *publisher;
 @property NSString *version;
+@property NSString *minimumVersion;
+
+@property bool apptype;
+@property bool isMobile;
 
 @end
+
+/*
+ new
+ @property NSString *patchNotes;
+ @property NSString *minimumVersion;
+ 
+ @property bool apptype;
+ @property bool isMobile;
+ */

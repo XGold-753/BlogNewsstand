@@ -88,6 +88,12 @@
             newApp.publisher = [app valueForKey:@"publisher"];
             newApp.version = [app valueForKey:@"version"];
             
+            newApp.minimumVersion = [app valueForKey:@"minimumOSVersion"];
+            newApp.patchNotes = [app valueForKey:@"patchNotes"];
+            
+            newApp.apptype = [[app valueForKey:@"appOrTweak"] boolValue];
+            newApp.isMobile = [[app valueForKey:@"isMobile"] boolValue];
+            
             newApp.categoryID = [[app valueForKey:@"categoryID"] intValue];
             newApp.categoryName = [app valueForKey:@"categoryName"];
             NSLog(@"how many times?");
