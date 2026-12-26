@@ -75,11 +75,13 @@
             newPost.postID = [[post valueForKey:@"postID"] intValue];
             newPost.authorID = [[post valueForKey:@"author"] intValue];
             
-            float contentWidth = UIScreen.mainScreen.bounds.size.width - 30;
+            float contentWidth = 273.0f;
+            
             CGSize textSize = [newPost.text sizeWithFont:[UIFont systemFontOfSize:16]
-                                       constrainedToSize:CGSizeMake(contentWidth, MAXFLOAT)
+                                       constrainedToSize:CGSizeMake(contentWidth, CGFLOAT_MAX)
                                            lineBreakMode:NSLineBreakByWordWrapping];
-            newPost.tCH = textSize.height + 75;
+            
+            newPost.tCH = ceilf(textSize.height) + 75;
             
             [self.posts addObject:newPost];
         }

@@ -110,11 +110,13 @@
         newPost.postID = [[post valueForKey:@"postID"] intValue];
         newPost.authorID = [[post valueForKey:@"author"] intValue];
         
-        float contentWidth = UIScreen.mainScreen.bounds.size.width - 30;
+        float contentWidth = 273.0f;
+        
         CGSize textSize = [newPost.text sizeWithFont:[UIFont systemFontOfSize:16]
-                                   constrainedToSize:CGSizeMake(contentWidth, MAXFLOAT)
+                                   constrainedToSize:CGSizeMake(contentWidth, CGFLOAT_MAX)
                                        lineBreakMode:NSLineBreakByWordWrapping];
-        newPost.tCH = textSize.height + 75;
+        
+        newPost.tCH = ceilf(textSize.height) + 75;
         
         [self.posts addObject:newPost];
     }
@@ -129,6 +131,14 @@
         newApp.authorName = [app valueForKey:@"authorName"];
         newApp.date = [app valueForKey:@"date"];
         newApp.desc = [app valueForKey:@"desc"];
+        
+        float contentWidth = 273.0f;
+        
+        CGSize textSize = [newApp.desc sizeWithFont:[UIFont systemFontOfSize:16]
+                                  constrainedToSize:CGSizeMake(contentWidth, CGFLOAT_MAX)
+                                      lineBreakMode:NSLineBreakByWordWrapping];
+        
+        newApp.desclength = ceilf(textSize.height) + 75;
         
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
             NSString *base64String = [[app valueForKey:@"icon"] stringByReplacingOccurrencesOfString:@"data:image/png;base64," withString:@""];

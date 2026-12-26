@@ -68,6 +68,7 @@
             
             if(data) {
                 NSDictionary *response = [NSJSONSerialization JSONObjectWithData:data options:0 error:&error];
+                NSLog(@"%@", response);
                 NSDictionary *innerData = response[@"data"];
                 
                 // Get values

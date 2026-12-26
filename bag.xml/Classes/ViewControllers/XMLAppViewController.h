@@ -21,6 +21,7 @@
 
 #import "XMLUserContentViewController.h"
 
+
 @interface XMLAppViewController : UITableViewController
 
 - (void)setSelectedApp:(XMLApp *)app;

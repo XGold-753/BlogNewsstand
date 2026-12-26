@@ -14,6 +14,8 @@
 @property int authorID;
 @property int *categoryID;
 
+@property int desclength;
+
 @property NSString *appName;
 @property NSString *authorName;
 @property NSString *categoryName;

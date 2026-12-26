@@ -28,6 +28,22 @@
 	<string>Main</string>
 	<key>UIMainStoryboardFile~ipad</key>
 	<string>iPad-Main</string>
+	<key>UINewsstandApp</key>
+    <true/>
+    <key>CFBundleIcons</key>
+    <dict>
+        <key>UINewsstandIcon</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array>
+                <string>NewsstandIcon</string>
+            </array>
+            <key>UINewsstandBindingType</key>
+            <string>UINewsstandBindingTypeMagazine</string>
+            <key>UINewsstandBindingEdge</key>
+            <string>UINewsstandBindingEdgeLeft</string>
+        </dict>
+    </dict>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>armv7</string>

@@ -102,6 +102,13 @@
 		901871302F11969800C2D730 /* userLandseparator@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9018712C2F11969800C2D730 /* userLandseparator@2x.png */; };
 		904AB0E32E95A983003F9961 /* XMLHomeTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 904AB0E22E95A983003F9961 /* XMLHomeTableViewCell.m */; };
 		9064B78F30DEAA0800FA8B80 /* Base64.m in Sources */ = {isa = PBXBuildFile; fileRef = 9064B78E30DEAA0800FA8B80 /* Base64.m */; };
+		90BF523730DEF6F2004F9C6D /* Tabtestelement@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF523630DEF6F2004F9C6D /* Tabtestelement@2x.png */; };
+		90BF523930DF0226004F9C6D /* Tabtestelement.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF523830DF0226004F9C6D /* Tabtestelement.png */; };
+		90BF524430DF0804004F9C6D /* Ztar.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524230DF0804004F9C6D /* Ztar.png */; };
+		90BF524530DF0804004F9C6D /* Ztar@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524330DF0804004F9C6D /* Ztar@2x.png */; };
+		90BF524830DF0A71004F9C6D /* info.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524630DF0A71004F9C6D /* info.png */; };
+		90BF524930DF0A71004F9C6D /* info@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524730DF0A71004F9C6D /* info@2x.png */; };
+		90BF524D30DF186B004F9C6D /* NewsstandIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90BF524C30DF186B004F9C6D /* NewsstandIcon.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -143,7 +150,7 @@
 		0ACB92822DD4AA700009FDD2 /* XMLPost.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLPost.h; sourceTree = "<group>"; };
 		0ACB92832DD4AA700009FDD2 /* XMLPost.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLPost.m; sourceTree = "<group>"; };
 		0ACB92852DD4AE7B0009FDD2 /* XMLFeaturedController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLFeaturedController.h; sourceTree = "<group>"; };
-		0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XMLFeaturedController.m; path = ../ViewControllers/XMLFeaturedController.m; sourceTree = "<group>"; };
+		0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLFeaturedController.m; sourceTree = "<group>"; };
 		0AD0C49B2DE5EB1C002CC84D /* NewReleaseSablone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NewReleaseSablone.png; sourceTree = "<group>"; };
 		0AE3C2A22DEC6C4F00DF62A5 /* XMLApp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLApp.h; sourceTree = "<group>"; };
 		0AE3C2A32DEC6C4F00DF62A5 /* XMLApp.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLApp.m; sourceTree = "<group>"; };
@@ -239,6 +246,13 @@
 		904AB0E22E95A983003F9961 /* XMLHomeTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = XMLHomeTableViewCell.m; sourceTree = "<group>"; };
 		9064B78D30DEAA0800FA8B80 /* Base64.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Base64.h; sourceTree = "<group>"; };
 		9064B78E30DEAA0800FA8B80 /* Base64.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Base64.m; sourceTree = "<group>"; };
+		90BF523630DEF6F2004F9C6D /* Tabtestelement@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tabtestelement@2x.png"; sourceTree = "<group>"; };
+		90BF523830DF0226004F9C6D /* Tabtestelement.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Tabtestelement.png; sourceTree = "<group>"; };
+		90BF524230DF0804004F9C6D /* Ztar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Ztar.png; sourceTree = "<group>"; };
+		90BF524330DF0804004F9C6D /* Ztar@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Ztar@2x.png"; sourceTree = "<group>"; };
+		90BF524630DF0A71004F9C6D /* info.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = info.png; sourceTree = "<group>"; };
+		90BF524730DF0A71004F9C6D /* info@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "info@2x.png"; sourceTree = "<group>"; };
+		90BF524C30DF186B004F9C6D /* NewsstandIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NewsstandIcon.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -291,6 +305,7 @@
 				0A14E2B12DD1005E00F72409 /* XMLObjectTestView.h */,
 				0A14E2B22DD1005E00F72409 /* XMLObjectTestView.m */,
 				0ACB92852DD4AE7B0009FDD2 /* XMLFeaturedController.h */,
+				0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */,
 				0AECF7FC2DD4ECE30021F3F4 /* XMLPostsViewController.h */,
 				0AECF7FD2DD4ECE30021F3F4 /* XMLPostsViewController.m */,
 				0AF66F7A2DD8C0E200F5E204 /* XMLAboutViewController.h */,
@@ -314,13 +329,6 @@
 			path = Frameworks;
 			sourceTree = "<group>";
 		};
-		0A9FF1F02DE395F800B60642 /* Finished TRefFiles */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Finished TRefFiles";
-			sourceTree = "<group>";
-		};
 		0AB0DD822DBE529E00136528 /* DataModels */ = {
 			isa = PBXGroup;
 			children = (
@@ -338,7 +346,6 @@
 				0A29FC932DE3452F00EEAE36 /* XMLPostCell.h */,
 				0A29FC942DE3452F00EEAE36 /* XMLPostCell.m */,
 				0AF5CAD62DE60BA2009E11AB /* XMLUserTableViewCell.h */,
-				0ACB92862DD4AE7B0009FDD2 /* XMLFeaturedController.m */,
 				0AF5CAD72DE60BA3009E11AB /* XMLUserTableViewCell.m */,
 				904AB0E12E95A983003F9961 /* XMLHomeTableViewCell.h */,
 				904AB0E22E95A983003F9961 /* XMLHomeTableViewCell.m */,
@@ -564,8 +571,8 @@
 		5B6C2E212C231C4700CE7732 /* Images */ = {
 			isa = PBXGroup;
 			children = (
+				90BF524C30DF186B004F9C6D /* NewsstandIcon.png */,
 				0A796D392DE8723100BE6561 /* Screen Shot 2025-05-29 at 12.44.45.png */,
-				0A9FF1F02DE395F800B60642 /* Finished TRefFiles */,
 				5B1701382C38B7CC00CA9AFB /* Tab Bar Assets */,
 				5B15B8E22C342E0B003EA53D /* Navigation bar accessories */,
 				5B463E582C316183006E68EC /* About View */,
@@ -627,6 +634,12 @@
 		5B6C2E2E2C231D9400CE7732 /* Table View */ = {
 			isa = PBXGroup;
 			children = (
+				90BF524630DF0A71004F9C6D /* info.png */,
+				90BF524730DF0A71004F9C6D /* info@2x.png */,
+				90BF524230DF0804004F9C6D /* Ztar.png */,
+				90BF524330DF0804004F9C6D /* Ztar@2x.png */,
+				90BF523830DF0226004F9C6D /* Tabtestelement.png */,
+				90BF523630DEF6F2004F9C6D /* Tabtestelement@2x.png */,
 				901871292F11969800C2D730 /* uplainSeparator.png */,
 				9018712A2F11969800C2D730 /* uplainSeparator@2x.png */,
 				9018712B2F11969800C2D730 /* userLandseparator.png */,
@@ -748,6 +761,7 @@
 			files = (
 				5B1A21712D049BC1007BD6CE /* PostBody.png in Resources */,
 				5B31442B2C39FBAE00C5C102 /* BarPosts@2x.png in Resources */,
+				90BF523930DF0226004F9C6D /* Tabtestelement.png in Resources */,
 				5B463E652C31FD64006E68EC /* A-TableViewBG.png in Resources */,
 				5B3144232C39F87500C5C102 /* BarHome@2x.png in Resources */,
 				5B5791A52C32995200D68BD4 /* A-TableViewBG@R4.png in Resources */,
@@ -762,6 +776,7 @@
 				0A796D372DE852A300BE6561 /* PTavataroverlay.png in Resources */,
 				5B3144272C39FA0600C5C102 /* BarNews@2x.png in Resources */,
 				5B6C2E342C231D9400CE7732 /* Postbody-START@2x.png in Resources */,
+				90BF523730DEF6F2004F9C6D /* Tabtestelement@2x.png in Resources */,
 				5B1A21932D05CE12007BD6CE /* Display-App-Icon-iOS7.png in Resources */,
 				0A04DEB42DE8A85B00B02B27 /* UINavigationBarDoneButton@2x.png in Resources */,
 				5B15B8E02C3403F2003EA53D /* FontAwesome.ttf in Resources */,
@@ -776,12 +791,15 @@
 				5B20E4AA2C35E20400588B40 /* updateButton.png in Resources */,
 				5B1A217B2D04A562007BD6CE /* Postbody-News.png in Resources */,
 				5B2776C62C28BB4300F89D37 /* body-postview.png in Resources */,
+				90BF524930DF0A71004F9C6D /* info@2x.png in Resources */,
 				0A680D302DE7701F00AA7258 /* fancySEP.png in Resources */,
+				90BF524530DF0804004F9C6D /* Ztar@2x.png in Resources */,
 				5B2776C72C28BB4300F89D37 /* header-postview.png in Resources */,
 				5BB8E4B22C3D8BA600593D5F /* DarkUITitleBarBG@2x.png in Resources */,
 				0AF5CAD52DE608F7009E11AB /* separator5.png in Resources */,
 				5B463E662C31FD64006E68EC /* A-TableViewBG@2x.png in Resources */,
 				5B2594322C380DC20081AD40 /* SVProgressHUD-15e9190d.o.tmp in Resources */,
+				90BF524830DF0A71004F9C6D /* info.png in Resources */,
 				5B1A218F2D05CBA8007BD6CE /* A-TableViewBG-iOS7.png in Resources */,
 				5B463E5A2C31618D006E68EC /* Felt-Separator.png in Resources */,
 				0A04DEB32DE8A85B00B02B27 /* UINavigationBarDoneButton.png in Resources */,
@@ -793,7 +811,9 @@
 				0AF5CAD32DE6078D009E11AB /* LetraContent.png in Resources */,
 				5B1A217D2D05A7C7007BD6CE /* iOS7-Update.png in Resources */,
 				5B4186122C38BF2A0000A3AC /* D-ControlState.png in Resources */,
+				90BF524D30DF186B004F9C6D /* NewsstandIcon.png in Resources */,
 				5B6C2DFD2C23197500CE7732 /* Main.storyboard in Resources */,
+				90BF524430DF0804004F9C6D /* Ztar.png in Resources */,
 				5B1A21872D05B46E007BD6CE /* felt-separator-ios7.png in Resources */,
 				901871212F11302600C2D730 /* avatarShadow@2x.png in Resources */,
 				901871202F11302600C2D730 /* avatarShadow.png in Resources */,

@@ -26,11 +26,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "bag.xml/Classes/API/XMLObjectRetriever.m"
-            timestampString = "819911920.440758"
+            timestampString = "819916676.7691391"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "110"
-            endingLineNumber = "110"
+            startingLineNumber = "117"
+            endingLineNumber = "117"
             landmarkName = "+initObjRetrieval"
             landmarkType = "5">
          </BreakpointContent>
@@ -58,11 +58,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "bag.xml/Classes/ViewControllers/XMLAppTabViewController.m"
-            timestampString = "819905389.74141"
+            timestampString = "819987818.113197"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "107"
-            endingLineNumber = "107"
+            startingLineNumber = "113"
+            endingLineNumber = "113"
             landmarkName = "-buildCategoriesFromApps"
             landmarkType = "5">
          </BreakpointContent>

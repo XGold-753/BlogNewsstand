@@ -68,6 +68,14 @@
             newApp.date = [app valueForKey:@"date"];
             newApp.desc = [app valueForKey:@"desc"];
             
+            float contentWidth = 273.0f;
+            
+            CGSize textSize = [newApp.desc sizeWithFont:[UIFont systemFontOfSize:16]
+                                       constrainedToSize:CGSizeMake(contentWidth, CGFLOAT_MAX)
+                                           lineBreakMode:NSLineBreakByWordWrapping];
+            
+            newApp.desclength = ceilf(textSize.height) + 75;
+            
             dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
                 NSString *base64String = [[app valueForKey:@"icon"] stringByReplacingOccurrencesOfString:@"data:image/png;base64," withString:@""];
                 NSData *imageData = [NSData dataWithBase64EncodedString:base64String];
@@ -87,10 +95,8 @@
         }
         
         dispatch_async(dispatch_get_main_queue(), ^{
-            [self.tableView reloadData];
-            NSLog(@"Apps count: %lu", (unsigned long)self.apps.count);
             [self buildCategoriesFromApps];
-            NSLog(@"Categories count: %lu", (unsigned long)self.sortedCategoryIDs.count);
+            [self.tableView reloadData];
 
         });
     //});
@@ -192,18 +198,24 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [self performSegueWithIdentifier:@"to appview" sender:self];
-    [self.tableView deselectRowAtIndexPath:indexPath animated:YES];
-}
--(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender{
-    if([segue.identifier isEqualToString:@"to appview"]){
-        //need index path as XMLPost property in setSelectedPost
-        NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
-        NSLog(@"ERROR");
-        XMLApp *selectedApp = self.apps[selectedIndexPath.row];
-        [((XMLAppViewController*)segue.destinationViewController) setSelectedApp:selectedApp];
-    }
+    
+    NSNumber *catID = self.sortedCategoryIDs[indexPath.section];
+    NSArray *appsInCategory = self.appsByCategory[catID];
+    
+    XMLApp *selectedApp = appsInCategory[indexPath.row];
+    
+    [self performSegueWithIdentifier:@"to appview" sender:selectedApp];
+    
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"to appview"]) {
+        
+        XMLApp *selectedApp = (XMLApp *)sender;
+        
+        [((XMLAppViewController *)segue.destinationViewController) setSelectedApp:selectedApp];
+    }
+}
 
 @end

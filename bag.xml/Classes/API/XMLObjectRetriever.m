@@ -82,6 +82,8 @@
                            overlap = NO;
                        }
                        NSDictionary *authorContent = [postDict objectForKey:@"author"];
+                       NSDictionary *category = [postDict objectForKey:@"category"];
+                       
                        [post setValue:postDict[@"authorID"] forKey:@"author"];
                        [post setValue:authorContent[@"displayName"] forKey:@"authorName"];
                        [post setValue:postDict[@"date"] forKey:@"date"];
@@ -94,6 +96,11 @@
                        [post setValue:postDict[@"text"] forKey:@"text"];
                        [post setValue:postDict[@"title"] forKey:@"title"];
                        [post setValue:postDict[@"type"] forKey:@"type"];
+                       
+                       [post setValue:category[@"categoryID"] forKey:@"categoryID"];
+                       [post setValue:category[@"categoryName"] forKey:@"categoryName"];
+                       //kys
+                       
                        
                    }
                    
@@ -126,6 +133,7 @@
                        [app setValue:appDict[@"publisher"] forKey:@"publisher"];
                        [app setValue:appDict[@"version"] forKey:@"version"];
                        [app setValue:appDict[@"description"] forKey:@"desc"];
+                       
                        [app setValue:appDict[@"date"] forKey:@"date"];
                        [app setValue:appDict[@"icon"] forKey:@"icon"];
                        [app setValue:appDict[@"itmlLink"] forKey:@"itmlLink"];

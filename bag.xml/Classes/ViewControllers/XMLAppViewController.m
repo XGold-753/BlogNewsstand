@@ -6,6 +6,32 @@
 //  Copyright (c) 2026 D, Mali Coemen. All rights reserved.
 //
 
+
+/*FORGOT APP DOCUMENTATION
+ THESE PARAMS EXIST
+ 
+ @interface XMLApp : NSObject
+ 
+ @property int appID;
+ @property int authorID;
+ @property int *categoryID;
+ 
+ @property NSString *appName;
+ @property NSString *authorName;
+ @property NSString *categoryName;
+ @property NSString *date;
+ @property NSString *desc;
+ @property NSString *icon;
+ @property UIImage *appIcon;
+ @property NSString *itmlLink;
+ @property NSString *publisher;
+ @property NSString *version;
+ 
+ 
+ 
+ */
+
+
 #import "XMLAppViewController.h"
 
 @interface XMLAppViewController ()
@@ -18,6 +44,9 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    [[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]}
+                                                forState:UIControlStateNormal];
+    
     //infer selected paramaters to here
     self.nameLabel.text = self.selectedapp.appName;
     self.verLabel.text = self.selectedapp.version;
@@ -40,50 +69,77 @@
 }
 
 
+//Sections need to be re-done
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return 2;
+}//static nonsectioned
+
+
+//test
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.row == 0) {
+        return self.selectedapp.desclength;
+    } else if (indexPath.row == 1) {
+        return 71.0;
+    }
+    return 71.0;
+}
 
 
 
+#pragma mark usercells
 
-
-/*
-- (void)setSelectedPost:(XMLPost *)post {
-    self.selectedpost = post;
-    
-    XMLAppDelegate *appDelegate = (XMLAppDelegate *)[[UIApplication sharedApplication] delegate];
-    NSManagedObjectContext *context = appDelegate.managedObjectContext;
-    
-    NSFetchRequest *fetchRequest = [NSFetchRequest fetchRequestWithEntityName:@"User"];
-    
-    // Assuming userID is an NSNumber or integer attribute
-    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"userID == %d", self.selectedpost.authorID];
-    [fetchRequest setPredicate:predicate];
-    [fetchRequest setFetchLimit:1];
-    NSArray *results = [context executeFetchRequest:fetchRequest error:nil];
-    
-    if (results.count > 0) {
-        NSManagedObject *user = results[0];
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.row == 0) {
+        [tableView registerNib:[UINib nibWithNibName:@"XMLTextContentCell" bundle:nil] forCellReuseIdentifier:@"Content"];
+        XMLPostContent* cell = [tableView dequeueReusableCellWithIdentifier:@"Content"];
+        [cell.textContent setText:self.selectedapp.desc];
         
-        XMLUser *authorIndeed = [XMLUser new];
-        authorIndeed.userID = [user valueForKey:@"userID"];
-        authorIndeed.username = [user valueForKey:@"username"];
-        authorIndeed.displayName = [user valueForKey:@"displayName"];
-        authorIndeed.verified = [user valueForKey:@"verified"];
+        CGRect frame = cell.textContent.frame;
+        frame.size.height = cell.contentView.bounds.size.height - frame.origin.y;
+        cell.textContent.frame = frame;
         
-        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            NSString *base64String = [[user valueForKey:@"avatar"] stringByReplacingOccurrencesOfString:@"data:image/png;base64," withString:@""];
-            NSData *imageData = [NSData dataWithBase64EncodedString:base64String];
-            dispatch_async(dispatch_get_main_queue(), ^{
-                authorIndeed.avatar = [UIImage imageWithData:imageData];
-            });
-        });
-        self.selecteduser = authorIndeed;
+        cell.textContent.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        cell.textContent.scrollEnabled = NO;
+        return cell;
+    } else if (indexPath.row == 1) {
+        static NSString *cellIdentifier = @"Userinfo";
+        XMLUserTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
         
         
-    } else {
-        NSLog(@"UFetchError");
+        //author infer
+        cell.thicklabel.text = self.selecteduser.displayName;
+        cell.a.image = self.selecteduser.avatar;
+        cell.t.text = [NSString stringWithFormat:@"by %@ :: %@", self.selecteduser.username, self.selectedapp.date];
+        //xthinlabel thicklabel und avatar
+        return cell;
+        
     }
     
-    NSLog(@"se %i %@", self.selectedpost.authorID, self.selectedpost.authorName);
+    return nil;
 }
-*/
+
+
+
+//row will be changed, row.1 is not the user row forever
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    
+    /*
+    if(indexPath.row == 1) {
+        [self performSegueWithIdentifier:@"to user" sender:self];
+    }*/
+}
+
+-(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender{
+    
+    //at last, the user...
+    if ([segue.identifier isEqualToString:@"to user"]) {
+        UINavigationController *navController = (UINavigationController *)segue.destinationViewController;
+        XMLUserContentViewController *userVC = (XMLUserContentViewController *)navController.topViewController;
+        [userVC setSelectedUser:self.selecteduser];
+    }
+}
+
 @end

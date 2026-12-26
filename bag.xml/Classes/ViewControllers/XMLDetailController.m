@@ -35,6 +35,7 @@
         self.bg.image = [UIImage imageNamed:@"AboutTableBG"];
     }
     [self.tableView reloadData];
+    
 }
 
 - (void)setSelectedPost:(XMLPost *)post {
@@ -65,6 +66,9 @@
             NSData *imageData = [NSData dataWithBase64EncodedString:base64String];
             dispatch_async(dispatch_get_main_queue(), ^{
                 authorIndeed.avatar = [UIImage imageWithData:imageData];
+                if (self.isViewLoaded) {
+                    [self.tableView reloadData];
+                }
             });
         });
         self.selecteduser = authorIndeed;
@@ -94,6 +98,13 @@
         [tableView registerNib:[UINib nibWithNibName:@"XMLTextContentCell" bundle:nil] forCellReuseIdentifier:@"Content"];
         XMLPostContent* cell = [tableView dequeueReusableCellWithIdentifier:@"Content"];
         [cell.textContent setText:self.selectedpost.text];
+        
+        CGRect frame = cell.textContent.frame;
+        frame.size.height = cell.contentView.bounds.size.height - frame.origin.y;
+        cell.textContent.frame = frame;
+        
+        cell.textContent.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        cell.textContent.scrollEnabled = NO;
         return cell;
     } else if (indexPath.row == 1) {
         static NSString *cellIdentifier = @"Userinfo";

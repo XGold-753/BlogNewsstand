@@ -5,48 +5,36 @@
 	<key>IDESourceControlProjectFavoriteDictionaryKey</key>
 	<false/>
 	<key>IDESourceControlProjectIdentifier</key>
-	<string>00E0254F-C972-44F1-B1FD-72A2BB977307</string>
+	<string>09A792DC-F03F-427D-A86D-F19D7B8703F3</string>
 	<key>IDESourceControlProjectName</key>
 	<string>bag.xml</string>
 	<key>IDESourceControlProjectOriginsDictionary</key>
 	<dict>
-		<key>AB814FF4-265E-4D9C-AEB1-2BF67A1B61E1</key>
-		<string>https://github.com/bag-xml/ChatGPT-for-Legacy-iOS.git</string>
-		<key>B952192B-3BA7-408A-8E15-046991FC5CB6</key>
-		<string>https://github.com/bag-xml/bag.xml-Blog.git</string>
+		<key>64583592-DE94-4AFB-BD46-99B8EC518323</key>
+		<string>https://github.com/XGold-753/BlogNewsstand.git</string>
 	</dict>
 	<key>IDESourceControlProjectPath</key>
 	<string>bag.xml.xcodeproj/project.xcworkspace</string>
 	<key>IDESourceControlProjectRelativeInstallPathDictionary</key>
 	<dict>
-		<key>AB814FF4-265E-4D9C-AEB1-2BF67A1B61E1</key>
-		<string>../../../ChatGPT-for-Legacy-iOS</string>
-		<key>B952192B-3BA7-408A-8E15-046991FC5CB6</key>
+		<key>64583592-DE94-4AFB-BD46-99B8EC518323</key>
 		<string>../..</string>
 	</dict>
 	<key>IDESourceControlProjectURL</key>
-	<string>https://github.com/bag-xml/bag.xml-Blog.git</string>
+	<string>https://github.com/XGold-753/BlogNewsstand.git</string>
 	<key>IDESourceControlProjectVersion</key>
 	<integer>110</integer>
 	<key>IDESourceControlProjectWCCIdentifier</key>
-	<string>B952192B-3BA7-408A-8E15-046991FC5CB6</string>
+	<string>64583592-DE94-4AFB-BD46-99B8EC518323</string>
 	<key>IDESourceControlProjectWCConfigurations</key>
 	<array>
 		<dict>
 			<key>IDESourceControlRepositoryExtensionIdentifierKey</key>
 			<string>public.vcs.git</string>
 			<key>IDESourceControlWCCIdentifierKey</key>
-			<string>B952192B-3BA7-408A-8E15-046991FC5CB6</string>
+			<string>64583592-DE94-4AFB-BD46-99B8EC518323</string>
 			<key>IDESourceControlWCCName</key>
-			<string>bag.xml-Blog</string>
-		</dict>
-		<dict>
-			<key>IDESourceControlRepositoryExtensionIdentifierKey</key>
-			<string>public.vcs.git</string>
-			<key>IDESourceControlWCCIdentifierKey</key>
-			<string>AB814FF4-265E-4D9C-AEB1-2BF67A1B61E1</string>
-			<key>IDESourceControlWCCName</key>
-			<string>ChatGPT-for-Legacy-iOS</string>
+			<string>BlogNewsstand</string>
 		</dict>
 	</array>
 </dict>

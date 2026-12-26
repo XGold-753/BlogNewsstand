@@ -24,7 +24,7 @@
             <objects>
                 <tabBarController definesPresentationContext="YES" id="Slb-t9-Y5T" sceneMemberID="viewController">
                     <nil key="simulatedBottomBarMetrics"/>
-                    <tabBar key="tabBar" contentMode="scaleToFill" translucent="NO" selectionIndicatorImage="A-TableViewBG" id="IgE-tl-3Ox">
+                    <tabBar key="tabBar" contentMode="scaleToFill" translucent="NO" selectionIndicatorImage="About" id="IgE-tl-3Ox">
                         <rect key="frame" x="129" y="330" width="163" height="49"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -493,13 +493,50 @@
                             <color key="backgroundColor" white="1" alpha="0.0" colorSpace="calibratedWhite"/>
                         </view>
                         <prototypes>
-                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="6L1-YG-hh0">
-                                <rect key="frame" x="0.0" y="169" width="320" height="44"/>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="Userinfo" rowHeight="71" id="b2E-Uo-Vi6" customClass="XMLUserTableViewCell">
+                                <rect key="frame" x="0.0" y="169" width="320" height="71"/>
                                 <autoresizingMask key="autoresizingMask"/>
-                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="6L1-YG-hh0" id="Wbg-IF-U74">
-                                    <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="b2E-Uo-Vi6" id="jLX-2u-iba">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="70"/>
                                     <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="fancySEP.png" id="fya-hR-P3l">
+                                            <rect key="frame" x="0.0" y="0.0" width="320" height="14"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        </imageView>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" id="ajD-zZ-wFl">
+                                            <rect key="frame" x="20" y="20" width="42" height="42"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        </imageView>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PTavataroverlay.png" id="2w2-oi-O1u">
+                                            <rect key="frame" x="15" y="16" width="52" height="52"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        </imageView>
+                                        <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="by Mali (bag.xml)" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="fop-Tf-lo5">
+                                            <rect key="frame" x="70" y="23" width="131" height="21"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                            <color key="textColor" red="0.34509803919999998" green="0.34509803919999998" blue="0.34509803919999998" alpha="1" colorSpace="calibratedRGB"/>
+                                            <nil key="highlightedColor"/>
+                                            <color key="shadowColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                            <size key="shadowOffset" width="0.0" height="1"/>
+                                        </label>
+                                        <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="X-Gold-736 :: 2025-05-05" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="jmi-gx-8Rg">
+                                            <rect key="frame" x="70" y="37" width="198" height="24"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                            <color key="textColor" red="0.34509803919999998" green="0.34509803919999998" blue="0.34509803919999998" alpha="1" colorSpace="calibratedRGB"/>
+                                            <nil key="highlightedColor"/>
+                                            <color key="shadowColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                            <size key="shadowOffset" width="0.0" height="1"/>
+                                        </label>
+                                    </subviews>
                                 </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="a" destination="ajD-zZ-wFl" id="fCd-eo-GvI"/>
+                                    <outlet property="t" destination="jmi-gx-8Rg" id="m72-j5-rFW"/>
+                                    <outlet property="thicklabel" destination="fop-Tf-lo5" id="bXe-2h-6aC"/>
+                                </connections>
                             </tableViewCell>
                         </prototypes>
                         <connections>
@@ -518,7 +555,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="daH-RX-9aU" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="421" y="3042"/>
+            <point key="canvasLocation" x="565" y="2942"/>
         </scene>
         <!--User Content View Controller - User (user.xml)-->
         <scene sceneID="7ct-mh-TtY">
@@ -745,11 +782,11 @@
             </objects>
             <point key="canvasLocation" x="1266" y="2238"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Navigation Controller - About-->
         <scene sceneID="oEh-mp-WbM">
             <objects>
                 <navigationController definesPresentationContext="YES" id="wXE-8u-VvK" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" systemItem="more" id="FR7-dL-XcE"/>
+                    <tabBarItem key="tabBarItem" title="About" image="info.png" id="FR7-dL-XcE"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="OId-s5-mwu">
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -1027,7 +1064,7 @@
         <scene sceneID="G1m-bC-kJ3">
             <objects>
                 <navigationController definesPresentationContext="YES" id="ttz-eS-bae" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Posts" id="hqn-3X-A0N"/>
+                    <tabBarItem key="tabBarItem" title="Posts" image="Ztar.png" id="hqn-3X-A0N"/>
                     <navigationItem key="navigationItem" id="SeR-AR-vAK"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="b6g-Tk-yn2">
                         <autoresizingMask key="autoresizingMask"/>
@@ -1114,7 +1151,7 @@
         <scene sceneID="qTk-GQ-icQ">
             <objects>
                 <navigationController definesPresentationContext="YES" id="Q6i-WQ-h9d" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Apps" id="wuT-eg-QI2"/>
+                    <tabBarItem key="tabBarItem" title="Apps" image="Tabtestelement.png" id="wuT-eg-QI2"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="JCi-tr-Fhz">
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
@@ -1349,7 +1386,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="A-TableViewBG" width="18" height="98"/>
+        <image name="About" width="18" height="98"/>
         <image name="BlogFeatureFloor.png" width="534" height="436"/>
         <image name="Display-App-Icon.png" width="124" height="124"/>
         <image name="Felt-Separator.png" width="640" height="100"/>
@@ -1360,10 +1397,13 @@
         <image name="Postbody-News.png" width="550" height="212"/>
         <image name="Postbody-START.png" width="275" height="277"/>
         <image name="Screen Shot 2025-05-29 at 12.44.45.png" width="139" height="133"/>
+        <image name="Tabtestelement.png" width="29" height="29"/>
+        <image name="Ztar.png" width="29" height="29"/>
         <image name="avatarShadow.png" width="115" height="115"/>
         <image name="body-postview.png" width="602" height="58"/>
         <image name="fancySEP.png" width="320" height="15"/>
         <image name="header-postview.png" width="640" height="96"/>
+        <image name="info.png" width="29" height="29"/>
         <image name="separator5.png" width="4" height="4"/>
         <image name="updateButton.png" width="133" height="56"/>
         <image name="userLandseparator.png" width="1" height="1"/>

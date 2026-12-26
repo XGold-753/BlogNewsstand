@@ -45,6 +45,7 @@
 								<string key="NSFrame">{{24, 6}, {273, 1433}}</string>
 								<reference key="NSSuperview" ref="494805391"/>
 								<reference key="NSWindow"/>
+								<reference key="NSNextKeyView"/>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIAutoresizesSubviews">NO</bool>
 								<bool key="IBUIMultipleTouchEnabled">YES</bool>

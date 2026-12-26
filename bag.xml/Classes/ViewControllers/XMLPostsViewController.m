@@ -36,6 +36,10 @@
     } else if(IS_IPHONE_3GS) {
         self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG"]];
     }
+    if(VERSION_MIN(@"6.0")) {
+        self.tableView.contentInset = UIEdgeInsetsMake(-3.0f, 0, 0, 0);
+    } else if(VERSION_MIN(@"7.0")){}
+    
     [self.tableView reloadData];
 }
 
@@ -68,6 +72,7 @@
             newPost.isFeatured = [[post valueForKey:@"isFeatured"] boolValue];
             newPost.isNew = [[post valueForKey:@"isNew"] boolValue];
             newPost.justShowOff = [[post valueForKey:@"justShowOff"] boolValue];
+
             
             newPost.type = [[post valueForKey:@"type"] intValue];
             newPost.postID = [[post valueForKey:@"postID"] intValue];
@@ -76,21 +81,21 @@
             newPost.categoryID = [[post valueForKey:@"categoryID"] intValue];
             newPost.categoryName = [post valueForKey:@"categoryName"];
             
-            float contentWidth = UIScreen.mainScreen.bounds.size.width - 30;
+            float contentWidth = 273.0f;
+            
             CGSize textSize = [newPost.text sizeWithFont:[UIFont systemFontOfSize:16]
-                                       constrainedToSize:CGSizeMake(contentWidth, MAXFLOAT)
+                                       constrainedToSize:CGSizeMake(contentWidth, CGFLOAT_MAX)
                                            lineBreakMode:NSLineBreakByWordWrapping];
             
-            newPost.tCH = textSize.height + 75;
+            newPost.tCH = ceilf(textSize.height) + 75;
             
             [loadedPosts addObject:newPost];
         }
         
         dispatch_async(dispatch_get_main_queue(), ^{
             self.posts = loadedPosts;
-            [self.tableView reloadData];
             [self buildCategoriesFromPosts];
-            NSLog(@"Categories count: %lu", (unsigned long)self.sortedCategoryIDs.count);
+            [self.tableView reloadData];
         });
     });
 }
@@ -121,12 +126,23 @@
     self.categoryNames  = names;
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+/*- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     XMLPost *currentPost = self.posts[indexPath.row];
     if(currentPost.justShowOff == NO) {
         //prepare for segue to post view.
         [self performSegueWithIdentifier:@"to postview" sender:self];
         [self.tableView deselectRowAtIndexPath:indexPath animated:YES];
+    }
+}*/
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    NSNumber *catID = self.sortedCategoryIDs[indexPath.section];
+    NSArray *postsInCategory = self.postsByCategory[catID];
+    
+    XMLPost *currentPost = postsInCategory[indexPath.row];
+    if (currentPost.justShowOff == NO) {
+        [self performSegueWithIdentifier:@"to postview" sender:currentPost]; //wtf?!?!?!!??!!?!?!?!?!?!?!!? why why check for justshowoff if we already disabled it fuck this im leaving this in nonetheless...
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
     }
 }
 
@@ -198,13 +214,10 @@
 }
 
 
--(void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender{
-    if ([segue.identifier isEqualToString:@"to postview"]){
-
-        //need index path as XMLPost property in setSelectedPost
-        NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
-        XMLPost *selectedPost = self.posts[selectedIndexPath.row];
-        [((XMLDetailController*)segue.destinationViewController) setSelectedPost:selectedPost];
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"to postview"]) {
+        XMLPost *selectedPost = (XMLPost *)sender;
+        [((XMLDetailController *)segue.destinationViewController) setSelectedPost:selectedPost];
     }
 }
 @end
