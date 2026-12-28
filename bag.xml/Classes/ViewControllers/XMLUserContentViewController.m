@@ -15,12 +15,14 @@
 @implementation XMLUserContentViewController
 
 - (void)viewWillAppear:(BOOL)animated {
-    NSDictionary *titleTextAttributes = @{
-                                          UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0],
-                                          UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, -1)],
-                                          UITextAttributeTextShadowColor: [UIColor blackColor]
-                                          };
-    [self.navigationController.navigationBar setTitleTextAttributes:titleTextAttributes];
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+        NSDictionary *titleTextAttributes = @{
+                                              UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0],
+                                              UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, -1)],
+                                              UITextAttributeTextShadowColor: [UIColor blackColor]
+                                              };
+        [self.navigationController.navigationBar setTitleTextAttributes:titleTextAttributes];
+    }
 }
 - (void)viewDidLoad
 {
@@ -31,10 +33,12 @@
     self.uname.text = self.user.username;
     self.un2.text = self.user.displayName;
     
-    [self.dismissal setBackgroundImage:[UIImage imageNamed:@"UINavigationBarDoneButton"] forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
-    [self.dismissal setBackgroundImage:[UIImage imageNamed:@"UINavigationBarDoneButtonPressed"] forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
-    [self.dismissal setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:85/255.0 green:85/255.0 blue:85/255.0 alpha:1.0], UITextAttributeTextShadowColor: [UIColor colorWithRed:212/255.0 green:212/255.0 blue:212/255.0 alpha:1.0],
-                                             UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, 1)]} forState:UIControlStateNormal];
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+        [self.dismissal setBackgroundImage:[UIImage imageNamed:@"UINavigationBarDoneButton"] forState:UIControlStateNormal barMetrics:UIBarMetricsDefault];
+        [self.dismissal setBackgroundImage:[UIImage imageNamed:@"UINavigationBarDoneButtonPressed"] forState:UIControlStateSelected barMetrics:UIBarMetricsDefault];
+        [self.dismissal setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:85/255.0 green:85/255.0 blue:85/255.0 alpha:1.0], UITextAttributeTextShadowColor: [UIColor colorWithRed:212/255.0 green:212/255.0 blue:212/255.0 alpha:1.0],
+                                                 UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, 1)]} forState:UIControlStateNormal];
+    }
     
 }
 - (IBAction)dismiss:(id)sender {

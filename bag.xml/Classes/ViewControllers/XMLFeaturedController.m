@@ -15,12 +15,14 @@
 @implementation XMLFeaturedController
 
 - (void)viewWillAppear:(BOOL)animated {
-    NSDictionary *titleTextAttributes = @{
-                                          UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0],
-                                          UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, -1)],
-                                          UITextAttributeTextShadowColor: [UIColor blackColor]
-                                          };
-    [self.navigationController.navigationBar setTitleTextAttributes:titleTextAttributes];
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+        NSDictionary *titleTextAttributes = @{
+                                              UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0],
+                                              UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, -1)],
+                                              UITextAttributeTextShadowColor: [UIColor blackColor]
+                                              };
+        [self.navigationController.navigationBar setTitleTextAttributes:titleTextAttributes];
+    }
 }
 
 - (void)viewDidLoad
@@ -31,12 +33,14 @@
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(newData) name:@"REFRESH" object:nil];
     
     //Visual
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
     if(IS_IPHONE_5) {
         self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AboutTableBG@R4"]];
     } else if(IS_IPHONE_4) {
         self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AboutTableBG@2x"]];
     } else if(IS_IPHONE_3GS) {
         self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AboutTableBG"]];
+    }
     }
     [self.tableView reloadData];
     

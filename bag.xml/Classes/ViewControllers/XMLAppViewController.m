@@ -41,8 +41,11 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    [[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]}
-                                                forState:UIControlStateNormal];
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+        [[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]}
+                                                    forState:UIControlStateNormal];
+    }
+    
     
     //infer selected paramaters to here
     self.nameLabel.text = self.selectedapp.appName;
@@ -63,12 +66,26 @@
         self.requirement = @"Check Requirements in Cydia";
     }
     
-    if(IS_IPHONE_5) {
-        self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@R4"]];
-    } else if(IS_IPHONE_4) {
-        self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@2x"]];
-    } else if(IS_IPHONE_3GS) {
-        self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG"]];
+    if (IS_IPHONE_5) {
+        if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@R4"]];
+        } else if (iOSVersion >= 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG-iOS7@R4"]];
+        }
+        
+    } else if (IS_IPHONE_4) {
+        if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@2x"]];
+        } else if (iOSVersion >= 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG-iOS7@2x"]];
+        }
+        
+    } else if (IS_IPHONE_3GS) {
+        if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG"]];
+        } else {
+            // Other iOS versions
+        }
     }
 }
 

@@ -15,13 +15,14 @@
 @implementation XMLPostsViewController
 
 - (void)viewWillAppear:(BOOL)animated {
-    NSDictionary *titleTextAttributes = @{
-                                          UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0],
-                                          UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, -1)],
-                                          UITextAttributeTextShadowColor: [UIColor blackColor]
-                                          };
-    [self.navigationController.navigationBar setTitleTextAttributes:titleTextAttributes];
-    
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+        NSDictionary *titleTextAttributes = @{
+                                              UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0],
+                                              UITextAttributeTextShadowOffset: [NSValue valueWithUIOffset:UIOffsetMake(0, -1)],
+                                              UITextAttributeTextShadowColor: [UIColor blackColor]
+                                              };
+        [self.navigationController.navigationBar setTitleTextAttributes:titleTextAttributes];
+    }
     [self loadPosts];
 }
 
@@ -29,16 +30,30 @@
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(loadPosts) name:@"REFRESH" object:nil];
     NSLog(@"load post");
     //Visual
-    if(IS_IPHONE_5) {
-        self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@R4"]];
-    } else if(IS_IPHONE_4) {
-        self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@2x"]];
-    } else if(IS_IPHONE_3GS) {
-        self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG"]];
+    if (IS_IPHONE_5) {
+        if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@R4"]];
+        } else if (iOSVersion >= 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG-iOS7@R4"]];
+        }
+        
+    } else if (IS_IPHONE_4) {
+        if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG@2x"]];
+        } else if (iOSVersion >= 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG-iOS7@2x"]];
+        }
+        
+    } else if (IS_IPHONE_3GS) {
+        if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+            self.tableView.backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"A-TableViewBG"]];
+        } else {
+            // Other iOS versions
+        }
     }
     if(VERSION_MIN(@"6.0")) {
         self.tableView.contentInset = UIEdgeInsetsMake(-3.0f, 0, 0, 0);
-    } else if(VERSION_MIN(@"7.0")){}
+    } else if(VERSION_MIN(@"7.0")){self.tableView.contentInset = UIEdgeInsetsMake(-2.0f, 0, 0, 0);}
     
     [self.tableView reloadData];
 }
@@ -156,25 +171,41 @@
     UIView *headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 44)];
     UIImageView *backgroundImageView = [[UIImageView alloc] initWithFrame:headerView.bounds];
     backgroundImageView.contentMode = UIViewContentModeScaleToFill;
-    backgroundImageView.image = [UIImage imageNamed:@"Felt-Separator"];
-    [headerView addSubview:backgroundImageView];
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+        backgroundImageView.image = [UIImage imageNamed:@"Felt-Separator"];
+        [headerView addSubview:backgroundImageView];
+        UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(10, 0, tableView.frame.size.width - 20, 44)];
+        label.textColor = [UIColor colorWithRed:67.0/255.0 green:67.0/255.0 blue:67.0/255.0 alpha:1.0];
+        
+        label.layer.shadowColor = [UIColor colorWithRed:1.0 green:1.0 blue:1.0 alpha:1.0].CGColor;
+        label.layer.shadowOffset = CGSizeMake(0, 1);
+        label.backgroundColor = [UIColor clearColor];
+        label.font = [UIFont boldSystemFontOfSize:18.0];
+        [headerView addSubview:backgroundImageView];
+        NSNumber *catID = [self.sortedCategoryIDs objectAtIndex:section];
+        label.text = [self.categoryNames objectForKey:catID];
+        [headerView addSubview:label];
+    } else if (iOSVersion >= 7.0) {
+        backgroundImageView.image = [UIImage imageNamed:@"felt-separator-ios7"];
+        [headerView addSubview:backgroundImageView];
+        UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(25, 0, tableView.frame.size.width - 20, 44)];
+        label.textColor = [UIColor colorWithRed:0.0/255.0 green:0.0/255.0 blue:9.0/255.0 alpha:1.0];
+        
+        
+        label.backgroundColor = [UIColor clearColor];
+        label.font = [UIFont systemFontOfSize:18.0];
+        [headerView addSubview:backgroundImageView];
+        NSNumber *catID = [self.sortedCategoryIDs objectAtIndex:section];
+        label.text = [self.categoryNames objectForKey:catID];
+        [headerView addSubview:label];
+    }
     
-    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(10, 0, tableView.frame.size.width - 20, 44)];
-    label.textColor = [UIColor colorWithRed:67.0/255.0 green:67.0/255.0 blue:67.0/255.0 alpha:1.0];
-    
-    label.layer.shadowColor = [UIColor colorWithRed:1.0 green:1.0 blue:1.0 alpha:1.0].CGColor;
-    label.layer.shadowOffset = CGSizeMake(0, 1);
-    label.backgroundColor = [UIColor clearColor];
-    label.font = [UIFont boldSystemFontOfSize:18.0];
     
     
-    [headerView addSubview:backgroundImageView];
-    NSNumber *catID = [self.sortedCategoryIDs objectAtIndex:section];
-    label.text = [self.categoryNames objectForKey:catID];
-    [headerView addSubview:label];
+    
+    
     return headerView;
 }
-
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     
     return [self.sortedCategoryIDs count];
@@ -192,7 +223,7 @@
     static NSString *cellIdentifier = @"Cell";
     XMLPostCell *godahCell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
     
-    
+    godahCell.backgroundColor = [UIColor clearColor];
     if (indexPath.row < self.posts.count) {
         
         if (indexPath.row % 2 == 1) {

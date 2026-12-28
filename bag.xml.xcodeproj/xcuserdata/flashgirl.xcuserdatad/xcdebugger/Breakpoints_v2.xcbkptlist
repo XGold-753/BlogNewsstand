@@ -42,11 +42,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "bag.xml/Classes/ViewControllers/XMLUserContentViewController.m"
-            timestampString = "789679874.493119"
+            timestampString = "820187808.341256"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "74"
-            endingLineNumber = "74"
+            startingLineNumber = "78"
+            endingLineNumber = "78"
             landmarkName = "-setSelectedUser:"
             landmarkType = "5">
          </BreakpointContent>
@@ -127,6 +127,20 @@
             endingLineNumber = "19"
             landmarkName = "@interface XMLAPPCELL"
             landmarkType = "2">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "bag.xml/Classes/ViewControllers/XMLDetailController.h"
+            timestampString = "820186684.473352"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "20"
+            endingLineNumber = "20">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

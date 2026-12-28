@@ -52,15 +52,15 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <prototypes>
-                            <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="godahleaks" rowHeight="301" id="Bbz-P1-0WQ" customClass="XMLHomeTableViewCell">
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="none" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="godahleaks" rowHeight="301" id="Bbz-P1-0WQ" customClass="XMLHomeTableViewCell">
                                 <rect key="frame" x="0.0" y="22" width="320" height="301"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Bbz-P1-0WQ" id="5ry-kl-kl6">
-                                    <rect key="frame" x="0.0" y="0.0" width="320" height="301"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="301"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Postbody-START.png" id="DCV-U2-QiF">
-                                            <rect key="frame" x="22" y="20" width="276" height="278"/>
+                                            <rect key="frame" x="22" y="20" width="256" height="278"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         </imageView>
                                         <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="X-Gold-716" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="Kjo-Du-JIB">
@@ -95,7 +95,7 @@
                                     <outlet property="contentText" destination="OOP-8d-13X" id="TqG-vd-0I4"/>
                                     <outlet property="dateandName" destination="NMA-lW-S33" id="NmM-hE-UIp"/>
                                     <outlet property="footer" destination="Kjo-Du-JIB" id="e9D-2J-hY1"/>
-                                    <segue destination="U2y-le-Plm" kind="modal" identifier="welcome" id="YG8-fv-ddU"/>
+                                    <segue destination="4ob-Gf-U6c" kind="push" identifier="to aapview" id="HLX-jf-hyh"/>
                                 </connections>
                             </tableViewCell>
                             <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="aaaaaaaa" rowHeight="244" id="Suc-pK-647" customClass="XMLHomeTableViewCell">
@@ -309,7 +309,7 @@
             <objects>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="4ob-Gf-U6c" customClass="XMLAppViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="jgr-Qt-Ekf">
-                        <rect key="frame" x="0.0" y="64" width="320" height="455"/>
+                        <rect key="frame" x="0.0" y="64" width="320" height="504"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <view key="tableHeaderView" contentMode="scaleToFill" id="3MD-Hh-f9Z">
@@ -750,7 +750,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2Ea-Wr-f2h" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1225" y="2238"/>
+            <point key="canvasLocation" x="1641" y="2214"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="hYB-fQ-ODh">
@@ -1120,7 +1120,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="r5R-cL-7Wx" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1535" y="275"/>
+            <point key="canvasLocation" x="-647" y="870"/>
         </scene>
         <!--Welcome View - Welcome-->
         <scene sceneID="Dpu-J0-GEe">
@@ -1165,7 +1165,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dH6-GH-ZTX" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-979" y="294"/>
+            <point key="canvasLocation" x="-237" y="294"/>
         </scene>
     </scenes>
     <resources>
@@ -1197,8 +1197,8 @@
         <simulatedScreenMetrics key="destination" type="retina4"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="mpc-2p-PpS"/>
         <segue reference="fbG-5U-Qwb"/>
-        <segue reference="GXS-Ea-OF9"/>
+        <segue reference="Phy-xN-3w7"/>
+        <segue reference="5yG-a7-wuJ"/>
     </inferredMetricsTieBreakers>
 </document>

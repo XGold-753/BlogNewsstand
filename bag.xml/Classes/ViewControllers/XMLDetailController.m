@@ -24,8 +24,11 @@
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
     
-    [[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]}
-                                                forState:UIControlStateNormal];
+    if (iOSVersion >= 6.0 && iOSVersion < 7.0) {
+        [[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]}
+                                                    forState:UIControlStateNormal];
+    }
+    
     //aaaaaaaaaa
     if(IS_IPHONE_5) {
         self.bg.image = [UIImage imageNamed:@"AboutTableBG@R4"];
@@ -109,7 +112,7 @@
     } else if (indexPath.row == 1) {
         static NSString *cellIdentifier = @"Userinfo";
         XMLUserTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-        
+        cell.backgroundColor = [UIColor clearColor];
         cell.thicklabel.text = self.selecteduser.displayName;
         cell.a.image = self.selecteduser.avatar;
         cell.t.text = [NSString stringWithFormat:@"by %@ :: %@", self.selecteduser.username, self.selectedpost.date];
