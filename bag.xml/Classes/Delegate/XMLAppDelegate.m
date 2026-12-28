@@ -20,18 +20,31 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     
-    //vercheck trust
-    if(VERSION_MIN(@"6.0")) {
+    
+
+    
+    if (iOSVersion < 6.0) {
+        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"iOS-5"
+                                                             bundle:nil]; UIViewController *initialViewController = [storyboard
+                                                                                                                     instantiateInitialViewController]; self.window.rootViewController =
+        initialViewController; [self.window makeKeyAndVisible];
+    }
+    
+    if (iOSVersion > 7.0) {
+        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"iOS-7"
+                                                             bundle:nil]; UIViewController *initialViewController = [storyboard
+                                                                                                                     instantiateInitialViewController]; self.window.rootViewController =
+        initialViewController; [self.window makeKeyAndVisible];
+    } else {
+        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main"
+                                                             bundle:nil]; UIViewController *initialViewController = [storyboard
+                                                                                                                     instantiateInitialViewController]; self.window.rootViewController =
+        initialViewController; [self.window makeKeyAndVisible];
         [UINavigationBar.appearance setBackgroundImage:[UIImage imageNamed:@"DarkUITitleBarBG"] forBarMetrics:UIBarMetricsDefault];
         //[[UIBarButtonItem appearance] setTitleTextAttributes:@{UITextAttributeTextColor: [UIColor colorWithRed:200/255.0 green:200/255.0 blue:200/255.0 alpha:1.0]} forState:UIControlStateNormal];
         [[UITabBar appearance] setBackgroundImage:[UIImage imageNamed:@"D-UITabBarBG"]];
         [[UITabBar appearance] setSelectionIndicatorImage:[UIImage imageNamed:@"D-ControlState"]];
-        
-    } else if(VERSION_MIN(@"7.0")) {
-        NSLog(@"ios 7");
-    } else { //inshallah works idk if it does
     }
-
     //maybe later tweak for 5
     
     if ([XMLKeychainUtility checkStringForKey:@"uniqueAppID"] == nil) {
@@ -63,6 +76,7 @@
 - (void)applicationWillEnterForeground:(UIApplication *)application
 {
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
+    [XMLUtility checkForAppUpdate];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application

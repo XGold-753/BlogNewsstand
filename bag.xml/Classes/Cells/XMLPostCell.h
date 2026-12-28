@@ -15,5 +15,6 @@
 @property (weak, nonatomic) IBOutlet UIImageView *thumbnail;
 @property (weak, nonatomic) IBOutlet UILabel *spoiler;
 
+@property (weak, nonatomic) IBOutlet UIView *groundView;
 @property (weak, nonatomic) IBOutlet UIImageView *separato;
 @end

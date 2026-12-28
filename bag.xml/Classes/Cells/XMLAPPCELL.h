@@ -15,4 +15,5 @@
 @property (weak, nonatomic) IBOutlet UILabel *count;
 @property (weak, nonatomic) IBOutlet UIImageView *separator;
 @property (weak, nonatomic) IBOutlet UIImageView *appIcon;
+@property (weak, nonatomic) IBOutlet UIView *groundView;
 @end

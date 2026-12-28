@@ -40,7 +40,18 @@
     }
     [self.tableView reloadData];
     
+    if([XMLUtility firstLaunch] == NO) {
+        NSLog(@"firstLaunch");
+        [self prepareFirstLaunch];
+    }
+    
 
+}
+
+- (void)prepareFirstLaunch {
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [self performSegueWithIdentifier:@"welcome" sender:self];
+    });
 }
 
 - (void)newData {

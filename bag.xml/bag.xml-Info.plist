@@ -8,6 +8,20 @@
 	<string>${PRODUCT_NAME}</string>
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>UINewsstandIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>NewsstandIcon</string>
+			</array>
+			<key>UINewsstandBindingEdge</key>
+			<string>UINewsstandBindingEdgeLeft</string>
+			<key>UINewsstandBindingType</key>
+			<string>UINewsstandBindingTypeMagazine</string>
+		</dict>
+	</dict>
 	<key>CFBundleIdentifier</key>
 	<string>bag.xml.${PRODUCT_NAME:rfc1034identifier}</string>
 	<key>CFBundleInfoDictionaryVersion</key>
@@ -17,11 +31,11 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1debug</string>
+	<string>1.1</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
-	<string>1.1-development</string>
+	<string>1.1-gold</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIMainStoryboardFile</key>
@@ -29,21 +43,7 @@
 	<key>UIMainStoryboardFile~ipad</key>
 	<string>iPad-Main</string>
 	<key>UINewsstandApp</key>
-    <true/>
-    <key>CFBundleIcons</key>
-    <dict>
-        <key>UINewsstandIcon</key>
-        <dict>
-            <key>CFBundleIconFiles</key>
-            <array>
-                <string>NewsstandIcon</string>
-            </array>
-            <key>UINewsstandBindingType</key>
-            <string>UINewsstandBindingTypeMagazine</string>
-            <key>UINewsstandBindingEdge</key>
-            <string>UINewsstandBindingEdgeLeft</string>
-        </dict>
-    </dict>
+	<true/>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>armv7</string>

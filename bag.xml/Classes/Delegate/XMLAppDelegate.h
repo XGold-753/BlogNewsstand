@@ -19,13 +19,13 @@
 #define IS_IPHONE_3GS (fabs((double)[[UIScreen mainScreen] bounds].size.height - (double) 240) < DBL_EPSILON)
 
 #define VERSION_MIN(v)  ([[[UIDevice currentDevice] systemVersion] compare:v options:NSNumericSearch] != NSOrderedAscending)
-
+#define iOSVersion [[[UIDevice currentDevice] systemVersion] floatValue]
 #define updateChecks YES
 #define kAPIURL @"http://api.bag-xml.com"
 #define LUtilityEndpoint @"http://api.bag-xml.com"
 
 #define appVersion [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleShortVersionString"]
-#define CurrentVersionAmalgumHash @"XMLDEBUG"
+#define CurrentVersionAmalgumHash @"YmlnYXBwbGVwZW4="
 
 @interface XMLAppDelegate : UIResponder <UIApplicationDelegate>
 

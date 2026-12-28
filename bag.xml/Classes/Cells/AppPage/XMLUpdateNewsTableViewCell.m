@@ -3,7 +3,7 @@
 //  bag.xml
 //
 //  Created by DFN-CRV3264 on 26/12/26.
-//  Copyright (c) 2026 Daphne Coemen. All rights reserved.
+//  Copyright (c) 2026 Defne Coemen. All rights reserved.
 //
 
 #import "XMLUpdateNewsTableViewCell.h"

@@ -9,7 +9,7 @@
 #import "XMLUtility.h"
 
 static BOOL outdated = NO;
-
+static BOOL firstLaunch = NO;
 @implementation XMLUtility
 
 + (void)FLSetSID {
@@ -70,7 +70,6 @@ static BOOL outdated = NO;
             
             if(data) {
                 NSDictionary *response = [NSJSONSerialization JSONObjectWithData:data options:0 error:&error];
-                NSLog(@"%@", response);
                 NSDictionary *innerData = response[@"data"];
                 
                 // Get values
@@ -97,6 +96,10 @@ static BOOL outdated = NO;
 
 + (BOOL)isOutdated {
     return outdated;
+}
+
++ (BOOL)firstLaunch {
+    return firstLaunch;
 }
 //why do i think of the most complicated solution for the easiest problems?!!?!?! fgrahhdasfghf
 

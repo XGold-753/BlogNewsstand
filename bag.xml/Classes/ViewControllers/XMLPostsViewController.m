@@ -60,7 +60,7 @@
             if ([[post valueForKey:@"isFeatured"] boolValue] == YES) {
                 continue;
             }
-            NSLog(@"%@", post);
+
             XMLPost *newPost = XMLPost.new;
             
             newPost.title = [post valueForKey:@"title"];
@@ -135,6 +135,7 @@
     }
 }*/
 
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     NSNumber *catID = self.sortedCategoryIDs[indexPath.section];
     NSArray *postsInCategory = self.postsByCategory[catID];
@@ -191,7 +192,17 @@
     static NSString *cellIdentifier = @"Cell";
     XMLPostCell *godahCell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
     
+    
     if (indexPath.row < self.posts.count) {
+        
+        if (indexPath.row % 2 == 1) {
+            godahCell.groundView.backgroundColor = [UIColor colorWithRed:250.0/255.0
+                                                                   green:250.0/255.0
+                                                                    blue:250.0/255.0
+                                                                   alpha:1.0];
+        } else {
+            godahCell.groundView.backgroundColor = [UIColor whiteColor];
+        }
         
         NSNumber *catID = [self.sortedCategoryIDs objectAtIndex:indexPath.section];
         NSArray *postsInCategory = (NSArray *)[self.postsByCategory objectForKey:catID];

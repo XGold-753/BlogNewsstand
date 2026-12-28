@@ -24,6 +24,7 @@
 + (void)alert:(NSString*)title withMessage:(NSString*)message;
 
 + (BOOL)isOutdated;
++ (BOOL)firstLaunch;
 
 @property bool outdated;
 

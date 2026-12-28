@@ -245,6 +245,8 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0) { //type 2
+        
+        
         XMLPost *currentPost = [self postsForType:2][indexPath.row];
         XMLPostCell *cell = [tableView dequeueReusableCellWithIdentifier:@"POST"];
         cell.heading.text = currentPost.title;
@@ -252,6 +254,14 @@
         cell.count.text = [NSString stringWithFormat:@"%d", indexPath.row + 1];
         BOOL isLastRow = indexPath.row == [tableView numberOfRowsInSection:indexPath.section] - 1;
         cell.separato.hidden = isLastRow;
+        if (indexPath.row % 2 == 1) {
+            cell.groundView.backgroundColor = [UIColor colorWithRed:250.0/255.0
+                                                                   green:250.0/255.0
+                                                                    blue:250.0/255.0
+                                                                   alpha:1.0];
+        } else {
+            cell.groundView.backgroundColor = [UIColor whiteColor];
+        }
 
         
         return cell;
@@ -264,7 +274,15 @@
         cell.count.text = [NSString stringWithFormat:@"%d", indexPath.row + 1];
         BOOL isLastRow = indexPath.row == [tableView numberOfRowsInSection:indexPath.section] - 1;
         cell.separato.hidden = isLastRow;
-
+        if (indexPath.row % 2 == 1) {
+            cell.groundView.backgroundColor = [UIColor colorWithRed:250.0/255.0
+                                                              green:250.0/255.0
+                                                               blue:250.0/255.0
+                                                              alpha:1.0];
+        } else {
+            cell.groundView.backgroundColor = [UIColor whiteColor];
+        }
+        
         
         return cell;
     } else if (indexPath.section == 2) { //app
@@ -276,6 +294,14 @@
         cell.spoiler.text = [NSString stringWithFormat:@"%@ :: by %@",currentApp.version, currentApp.authorName];
         BOOL isLastRow = indexPath.row == [tableView numberOfRowsInSection:indexPath.section] - 1;
         cell.separator.hidden = isLastRow;
+        if (indexPath.row % 2 == 1) {
+            cell.groundView.backgroundColor = [UIColor colorWithRed:250.0/255.0
+                                                              green:250.0/255.0
+                                                               blue:250.0/255.0
+                                                              alpha:1.0];
+        } else {
+            cell.groundView.backgroundColor = [UIColor whiteColor];
+        }
         
         return cell;
     }
